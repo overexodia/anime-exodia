@@ -278,7 +278,7 @@
           <button class="ad-mini" id="edCoverName" type="button">📋 اسم الملف</button>
           <button class="ad-mini" id="edCoverHelp" type="button">❓ رفع على GitHub</button>
         </div>
-        <div class="ad-hint" id="edCoverInfo">رابط صورة كامل، أو مسار جوه الموقع زي covers/one-piece.jpg</div>
+        <div class="ad-hint" id="edCoverInfo">رابط صورة، أو ارفع صورة من الجهاز (بتتصغّر لوحدها قبل الرفع). حد الخطة المجانية ١٠ ميجا للصورة.</div>
         <input type="file" id="edCoverFile" accept="image/*" class="hidden">
         <input type="file" id="edShrinkFile" accept="image/*" class="hidden">
 
@@ -304,7 +304,7 @@
         </div>
         <div id="edEps"></div>
         <button class="ad-mini" id="edAddEp" type="button">＋ إضافة حلقة</button>
-        <div class="ad-hint" style="margin-top:9px">الترتيب من فوق لتحت هو اللي هيظهر على الموقع — ▲ ▼ لتغييره.</div>
+        <div class="ad-hint" style="margin-top:9px">الترتيب من فوق لتحت هو اللي هيظهر على الموقع — ▲ ▼ لتغييره.<br>رفع الفيديو لحد ١٠٠ ميجا. الأطول من كده: ارفعه على يوتيوب (غير مدرج) وحط اللينك في خانة الحلقة.</div>
         <input type="file" id="edEpFile" accept="video/*,image/*" class="hidden">
       </div>
 
@@ -349,8 +349,8 @@
 /* ⬇️⬇️⬇️  عدّل من هنا بس  ⬇️⬇️⬇️ */
 var ADMIN_USERNAME = "Exodia";                 /* اسم المستخدم بتاع الأدمن */
 var ADMIN_EMAIL_DOMAIN = "anime-exodia.local"; /* سيبها زي ما هي */
-var CLOUD_NAME = "PUT_YOUR_CLOUD_NAME";        /* اسم الكلاود في Cloudinary */
-var UPLOAD_PRESET = "PUT_YOUR_PRESET";         /* اسم الـ unsigned preset */
+var CLOUD_NAME = "nvp7409u";                   /* اسم الكلاود في Cloudinary (متظبط) */
+var UPLOAD_PRESET = "anime_admin";             /* اسم الـ preset (لازم يكون Unsigned) */
 var COVER_MAX_KB = 400;                        /* أقصى حجم مقترح للغلاف */
 /* ⬆️⬆️⬆️  عدّل من هنا بس  ⬆️⬆️⬆️ */
 
@@ -1039,7 +1039,7 @@ var FB_CONFIG = {
         "</div>" +
         '<input class="field ad-ep-url" data-f="url" type="text" dir="ltr" placeholder="رابط الحلقة" value="' + esc(ep.url || "") + '">' +
         '<div class="ad-line" style="margin:5px 0 0 0">' +
-          '<button class="ad-mini" data-act="up-file" type="button" style="flex:0 0 auto">⬆ رفع فيديو</button>' +
+          '<button class="ad-mini" data-act="up-file" type="button" style="flex:0 0 auto">⬆ رفع</button>' +
           '<button class="ad-mini" data-act="open" type="button" style="flex:0 0 auto">🔗 فتح</button>' +
           '<button class="ad-mini" data-act="copy" type="button" style="flex:0 0 auto">⧉ نسخ</button>' +
           '<button class="ad-mini" data-act="move" type="button" style="flex:0 0 auto">⇄ نقل</button>' +
@@ -1216,7 +1216,7 @@ var FB_CONFIG = {
     return !!CLOUD_NAME && !!UPLOAD_PRESET && !/PUT_YOUR/i.test(CLOUD_NAME + UPLOAD_PRESET);
   }
   function cloudMsg() {
-    return "حط CLOUD_NAME و UPLOAD_PRESET في أول admin.html الأول — الخطوات في steps-admin.txt";
+    return "إعدادات الرفع مش مظبوطة في الملف — القيمتين في أول admin.html";
   }
 
   function cloudErr(body, status) {
@@ -1262,23 +1262,94 @@ var FB_CONFIG = {
     return xhr;
   }
 
-  /* رفع الغلاف */
+  /* ---------- تصغير الصورة على الجهاز قبل الرفع ---------- */
+  function dataUrlToBlob(dataUrl) {
+    var parts = String(dataUrl || "").split(",");
+    var mime = (parts[0].match(/:(.*?);/) || [])[1] || "image/webp";
+    var bin = atob(parts[1] || "");
+    var len = bin.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  }
+
+  function compressImage(file, maxSide, quality, cb) {
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      try {
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var scale = Math.min(1, maxSide / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var cv = document.createElement("canvas");
+        cv.width = cw; cv.height = ch;
+        cv.getContext("2d").drawImage(img, 0, 0, cw, ch);
+        var dataUrl = cv.toDataURL("image/webp", quality);
+        if (dataUrl.indexOf("data:image/webp") !== 0) dataUrl = cv.toDataURL("image/jpeg", quality);
+        var blob = dataUrlToBlob(dataUrl);
+        URL.revokeObjectURL(url);
+        cb(blob && blob.size ? { blob: blob, w: cw, h: ch } : null);
+      } catch (e) {
+        URL.revokeObjectURL(url);
+        cb(null);
+      }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); cb(null); };
+    img.src = url;
+  }
+
+  function toFile(blob, name) {
+    try { return new File([blob], name, { type: blob.type || "image/webp" }); }
+    catch (e) { return blob; }
+  }
+
+  var MAX_IMG = 10 * 1024 * 1024;    /* حد الصورة في الخطة المجانية */
+  var MAX_VID = 100 * 1024 * 1024;   /* حد الفيديو في الخطة المجانية */
+
+  /* ---------- رفع الغلاف ---------- */
   function startCoverUpload(file) {
     if (!cloudOk()) { toast(cloudMsg(), true); return; }
-    if (file.size > 10 * 1024 * 1024) {
-      toast("الصورة أكبر من ١٠ ميجا (حد الخطة المجانية) — اضغط «صغّر صورة» الأول", true);
-      return;
-    }
+    if (!/^image\//.test(file.type)) { toast("اختار صورة (JPG/PNG/WebP)", true); return; }
+    if (file.size > 40 * 1024 * 1024) { toast("الصورة أكبر من ٤٠ ميجا — صغّرها من معرض الصور الأول", true); return; }
+
     var row = $("#edCoverUp"), fill = $("#edCoverUpFill"), msg = $("#edCoverUpMsg");
     row.style.display = "flex";
     fill.style.width = "0%";
     msg.className = "up-msg";
-    msg.textContent = "بيبدأ الرفع… (" + sizeText(file.size) + ")";
+    msg.textContent = "بيصغّر الصورة… (" + sizeText(file.size) + ")";
+    $("#edCoverCancel").style.display = "none";
+
+    compressImage(file, 1200, 0.8, function (out) {
+      if (!out || !out.blob) { doCoverUpload(file, "بيرفع زي ما هي… (" + sizeText(file.size) + ")"); return; }
+      if (out.blob.size > 900 * 1024) {
+        compressImage(file, 900, 0.65, function (small) {
+          var use = (small && small.blob) ? small : out;
+          doCoverUpload(toFile(use.blob, "cover.webp"),
+            "اتصغّرت لـ " + use.w + "×" + use.h + " (" + sizeText(use.blob.size) + ") — بيرفع…");
+        });
+        return;
+      }
+      doCoverUpload(toFile(out.blob, "cover.webp"),
+        "اتصغّرت لـ " + out.w + "×" + out.h + " (" + sizeText(out.blob.size) + ") — بيرفع…");
+    });
+  }
+
+  function doCoverUpload(file, startMsg) {
+    var row = $("#edCoverUp"), fill = $("#edCoverUpFill"), msg = $("#edCoverUpMsg");
+    if (file.size > MAX_IMG) {
+      fill.style.width = "0%";
+      msg.className = "up-msg bad";
+      msg.textContent = "الصورة لسه أكبر من ١٠ ميجا بعد التصغير — جرّب صورة تانية";
+      return;
+    }
+    msg.className = "up-msg";
+    msg.textContent = startMsg;
+    fill.style.width = "10%";
     $("#edCoverCancel").style.display = "inline-block";
 
     S.coverXhr = uploadFile(file, {
       onProgress: function (p) {
-        fill.style.width = p + "%";
+        fill.style.width = Math.max(10, p) + "%";
         msg.textContent = p + "% من " + sizeText(file.size);
       },
       onDone: function (body) {
@@ -1288,10 +1359,8 @@ var FB_CONFIG = {
         S.dirty = true;
         msg.className = "up-msg ok";
         msg.textContent = "اترفع ✓";
-        checkCover(body.secure_url, function (r) {
-          $("#edCoverInfo").textContent = r.msg;
-        });
-        setTimeout(function () { row.style.display = "none"; }, 1600);
+        checkCover(body.secure_url, function (r) { $("#edCoverInfo").textContent = r.msg; });
+        setTimeout(function () { row.style.display = "none"; }, 1800);
       },
       onFail: function (m) {
         fill.style.width = "0%";
@@ -1308,25 +1377,56 @@ var FB_CONFIG = {
     });
   }
 
-  /* رفع فيديو/صورة حلقة */
+  /* ---------- رفع صورة أو فيديو حلقة ---------- */
   function startEpUpload(i, file) {
     if (!cloudOk()) { toast(cloudMsg(), true); return; }
-    if (file.size > 100 * 1024 * 1024) {
+    var isImg = /^image\//.test(file.type);
+
+    if (isImg) {
+      if (file.size > 40 * 1024 * 1024) { toast("الصورة أكبر من ٤٠ ميجا — صغّرها من معرض الصور الأول", true); return; }
+      var row = $('.ad-ep[data-i="' + i + '"] .up-row');
+      if (row) {
+        row.style.display = "flex";
+        row.querySelector(".up-fill").style.width = "0%";
+        row.querySelector(".up-msg").className = "up-msg";
+        row.querySelector(".up-msg").textContent = "بيصغّر الصورة… (" + sizeText(file.size) + ")";
+        row.querySelector('[data-act="cancel-up"]').style.display = "none";
+      }
+      compressImage(file, 1600, 0.82, function (out) {
+        if (!out || !out.blob) { doEpUpload(i, file, "بيرفع زي ما هي…"); return; }
+        if (out.blob.size > 900 * 1024) {
+          compressImage(file, 1200, 0.7, function (small) {
+            var use = (small && small.blob) ? small : out;
+            doEpUpload(i, toFile(use.blob, "page.webp"), "اتصغّرت لـ " + use.w + "×" + use.h + " (" + sizeText(use.blob.size) + ") — بيرفع…");
+          });
+          return;
+        }
+        doEpUpload(i, toFile(out.blob, "page.webp"), "اتصغّرت لـ " + out.w + "×" + out.h + " (" + sizeText(out.blob.size) + ") — بيرفع…");
+      });
+      return;
+    }
+
+    if (file.size > MAX_VID) {
       toast("الفيديو أكبر من ١٠٠ ميجا (حد الخطة المجانية) — ارفعه على يوتيوب وحط الرابط هنا", true);
       return;
     }
+    doEpUpload(i, file, "بيبدأ الرفع… (" + sizeText(file.size) + ")");
+  }
+
+  function doEpUpload(i, file, startMsg) {
     var row = $('.ad-ep[data-i="' + i + '"] .up-row');
     if (!row) return;
-    var fill = row.querySelector(".up-fill"), msg = row.querySelector(".up-msg"), cancel = row.querySelector('[data-act="cancel-up"]');
+    var fill = row.querySelector(".up-fill"), msg = row.querySelector(".up-msg");
+    var cancel = row.querySelector('[data-act="cancel-up"]');
     row.style.display = "flex";
-    fill.style.width = "0%";
+    fill.style.width = "10%";
     msg.className = "up-msg";
-    msg.textContent = "بيبدأ الرفع… (" + sizeText(file.size) + ")";
+    msg.textContent = startMsg;
     cancel.style.display = "inline-block";
 
     S.epXhr = uploadFile(file, {
       onProgress: function (p) {
-        fill.style.width = p + "%";
+        fill.style.width = Math.max(10, p) + "%";
         msg.textContent = p + "% من " + sizeText(file.size);
       },
       onDone: function (body) {
@@ -1337,7 +1437,7 @@ var FB_CONFIG = {
         msg.className = "up-msg ok";
         msg.textContent = "اترفع ✓";
         updateEpWarn(i);
-        setTimeout(function () { row.style.display = "none"; }, 1600);
+        setTimeout(function () { row.style.display = "none"; }, 1800);
       },
       onFail: function (m) {
         fill.style.width = "0%";
@@ -2219,7 +2319,8 @@ var FB_CONFIG = {
         '<button class="ad-mini" data-a="cache" type="button">🧽 امسح الكاش</button>' +
         '<button class="ad-mini danger" data-a="wipe" type="button">🧨 امسح كل الأعمال</button>' +
       "</div>" +
-      '<div class="ad-hint" style="margin-top:10px">الخروج التلقائي بعد ساعة من غير حركة.</div>' +
+      '<div class="ad-hint" style="margin-top:10px">حدود الخطة المجانية: صورة ١٠ ميجا · فيديو ١٠٠ ميجا. الأطول من كده يوتيوب.</div>' +
+      '<div class="ad-hint">الخروج التلقائي بعد ساعة من غير حركة.</div>' +
       '<div class="ad-line"><button class="ad-mini" data-a="logout" type="button">خروج</button></div>';
 
     openSheet("إعدادات", html, function (a) {
