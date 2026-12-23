@@ -3,7 +3,7 @@
     ".read": true,
 
     "titles": {
-      ".write": false
+      ".write": "auth != null && auth.token.email === 'exodia@anime-exodia.local'"
     },
 
     "views": {
