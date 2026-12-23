@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-skin="neon">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>مكتبة الأنمي العربية</title>
+<meta name="description" content="مكتبة أنمي ومانجا عربية: تصفح الأعمال، قيّمها، احفظ مفضلتك، وتابع الجديد.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff4757">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* تطبيق الإضاءة والسمة وحجم الخط قبل ما الصفحة تترسم (منع الوميض) */
+(function () {
+  try {
+    document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
+    document.documentElement.setAttribute("data-skin", localStorage.getItem("skin") || "neon");
+    var fs = parseFloat(localStorage.getItem("xfs") || "1");
+    if (!isNaN(fs)) document.documentElement.style.setProperty("--xfs", fs);
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<div class="bg-title">مكتبة الأنمي العربية</div>
+
+<header>
+  <button class="theme-toggle" id="themeBtn" title="تغيير الإضاءة" aria-label="تغيير الإضاءة">🌓</button>
+  <select class="theme-toggle skin-sel" id="skinSel" title="سمة الموقع" aria-label="سمة الموقع">
+    <option value="neon">🎨 النيون</option>
+    <option value="saiyan">💥 السايان</option>
+    <option value="ninja">🥷 النينجا</option>
+  </select>
+  <button class="theme-toggle menu-toggle" id="menuBtn" title="القائمة" aria-label="القائمة">☰</button>
+
+  <div class="logo-wrap">
+    <div class="logo-ring"></div>
+    <svg class="logo-img" viewBox="0 0 140 140" role="img" aria-label="مكتبة الأنمي العربية">
+      <defs>
+        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1b1030"/>
+          <stop offset="55%" stop-color="#161e2e"/>
+          <stop offset="100%" stop-color="#0b0f19"/>
+        </linearGradient>
+      </defs>
+      <circle cx="70" cy="70" r="70" fill="url(#logoGrad)"/>
+      <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,71,87,.55)" stroke-width="2"/>
+      <circle cx="70" cy="70" r="46" fill="none" stroke="rgba(79,70,229,.55)" stroke-width="1.5"/>
+      <text x="70" y="87" text-anchor="middle" font-family="Changa, sans-serif" font-size="44" font-weight="800" fill="#ffffff">أنمي</text>
+    </svg>
+  </div>
+  <h1 class="sr-only">مكتبة الأنمي العربية</h1>
+</header>
+
+<div id="setupBanner" class="setup-banner hidden">
+  ⚠️ إعدادات Firebase لسه متظبطة — افتح ملف <b>app.js</b> وحط <b>apiKey</b> و <b>projectId</b> و <b>databaseURL</b> في بلوك FB_CONFIG اللي فوق عشان الموقع يشتغل.
+</div>
+
+<main class="container">
+
+  <div class="controls-row">
+    <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث عن اسم العمل..." autocomplete="off">
+    <select id="statusFilter" class="sort-sel" aria-label="حالة العمل">
+      <option value="all">كل الحالات</option>
+      <option value="مستمرة">مستمرة</option>
+      <option value="مكتملة">مكتملة</option>
+    </select>
+    <select id="sortSel" class="sort-sel" aria-label="ترتيب الأعمال">
+      <option value="new">🕒 الأحدث</option>
+      <option value="views">👁️ الأكثر مشاهدة</option>
+      <option value="rating">⭐ الأعلى تقييماً</option>
+      <option value="name">🔤 أبجدي</option>
+    </select>
+  </div>
+
+  <section id="trendingWrap" class="trending-wrap hidden">
+    <div class="section-label">🔥 الأكثر مشاهدة</div>
+    <div class="trending-bar" id="trendingBar"></div>
+  </section>
+
+  <nav class="category-menu" id="categoryMenu" aria-label="الأقسام">
+    <button class="category-btn" data-cat="المسلسلات">المسلسلات</button>
+    <button class="category-btn" data-cat="الأفلام">الأفلام</button>
+    <button class="category-btn" data-cat="الأنمي">الأنمي</button>
+    <button class="category-btn" data-cat="المانجا والمانهو">المانجا والمانهو 🔞</button>
+  </nav>
+
+  <div class="filter-btns" id="filterBtns" aria-label="فلترة سريعة">
+    <button class="filter-btn active" data-tag="all">🔥 الكل</button>
+    <button class="filter-btn" data-tag="fav">⭐ المفضلة</button>
+  </div>
+
+  <div class="manga-grid" id="mangaGrid"></div>
+  <div id="emptyFilter" class="empty-filter">لا توجد أعمال مطابقة للفلتر الحالي.</div>
+
+  <section id="libraryEmpty" class="empty-state">
+    <div class="empty-icon">📚</div>
+    <h2 class="empty-title">المكتبة لسه فاضية</h2>
+    <p class="empty-sub">مفيش أعمال متضافة لحد دلوقتي. أول ما تضيف أول عمل وحلقاته في قاعدة البيانات هيظهر هنا على طول.</p>
+    <button class="btn-primary" id="guideBtn">📖 إزاي أضيف أول عمل؟</button>
+  </section>
+
+</main>
+
+<footer>
+  جميع الحقوق محفوظة © 2026 | مكتبة الأنمي العربية
+</footer>
+
+<nav class="bottom-bar" aria-label="التنقل السريع">
+  <button class="bb-item active" data-nav="home"><span class="bb-ico">🏠</span><span>الرئيسية</span></button>
+  <button class="bb-item" data-nav="fav"><span class="bb-ico">⭐</span><span>المفضلة</span></button>
+  <button class="bb-item" data-nav="search"><span class="bb-ico">🔍</span><span>بحث</span></button>
+  <button class="bb-item" data-nav="account"><span class="bb-ico">👤</span><span>حسابي</span></button>
+</nav>
+
+<button class="xtra-btn xtra-top" id="backTop" title="للأعلى" aria-label="للأعلى">⬆</button>
+
+<button class="share-float" id="shareBtn" title="شارك الموقع">
+  <span class="share-ico">🔗</span>
+  <span class="share-txt"><small>شارك</small><b>الموقع</b></span>
+</button>
+
+<div class="font-ctl" id="fontCtl">
+  <button class="xtra-btn" data-fs="-0.1" aria-label="تصغير الخط">A−</button>
+  <button class="xtra-btn" data-fs="0.1" aria-label="تكبير الخط">A+</button>
+</div>
+
+<!-- ===================== القائمة الجانبية ===================== -->
+<aside id="sideMenu" class="side-menu" aria-hidden="true">
+  <div class="side-head">
+    <h3>☰ القائمة</h3>
+    <button class="icon-btn" id="closeSideBtn" aria-label="قفل القائمة">✖</button>
+  </div>
+
+  <div id="sideUser" class="side-user"></div>
+
+  <nav class="side-nav">
+    <button class="side-link" data-side="home">🏠 الرئيسية</button>
+    <button class="side-link" data-side="fav">⭐ المفضلة</button>
+    <button class="side-link" data-side="profile">⚙️ ملفي الشخصية</button>
+  </nav>
+
+  <div class="side-foot">
+    <button class="btn-primary wide" id="authBtn">🔑 تسجيل الدخول / حساب جديد</button>
+    <button class="btn-danger wide hidden" id="logoutBtn">🚪 تسجيل الخروج</button>
+  </div>
+</aside>
+<div id="sideOverlay" class="overlay"></div>
+
+<!-- ===================== نافذة الدخول / حساب جديد ===================== -->
+<div id="authModal" class="modal-overlay">
+  <div class="modal-card">
+    <button class="modal-close" data-close="authModal" aria-label="قفل">✖</button>
+    <h3 class="modal-title">حسابك في المكتبة</h3>
+    <div class="tabs">
+      <button class="tab active" data-mode="login">دخول</button>
+      <button class="tab" data-mode="register">حساب جديد</button>
+    </div>
+    <form id="authForm" novalidate>
+      <input id="authName" class="field hidden" type="text" placeholder="اسمك (اللي هيظهر على الموقع)" maxlength="30">
+      <input id="authEmail" class="field" type="email" placeholder="البريد الإلكتروني" autocomplete="email">
+      <input id="authPass" class="field" type="password" placeholder="كلمة المرور (6 حروف على الأقل)" autocomplete="current-password">
+      <div id="authErr" class="form-err"></div>
+      <button class="btn-primary wide" id="authSubmit" type="submit">دخول</button>
+      <button class="link-btn" id="resetPass" type="button">نسيت كلمة المرور؟</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== نافذة الملف الشخصي ===================== -->
+<div id="profileModal" class="modal-overlay">
+  <div class="modal-card">
+    <button class="modal-close" data-close="profileModal" aria-label="قفل">✖</button>
+    <h3 class="modal-title">⚙️ ملفي الشخصية</h3>
+    <form id="profileForm" novalidate>
+      <label class="field-label">الصورة (إيموجي)</label>
+      <input id="profAvatar" class="field center" type="text" maxlength="4" placeholder="🧑‍🎤">
+      <label class="field-label">اسم المستخدم</label>
+      <input id="profName" class="field" type="text" maxlength="30">
+      <label class="field-label">نبذة عنك</label>
+      <textarea id="profBio" class="field" rows="2" maxlength="100"></textarea>
+      <div id="profMsg" class="form-err"></div>
+      <button class="btn-primary wide" type="submit">💾 حفظ التعديلات</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===================== نافذة تفاصيل العمل ===================== -->
+<div id="detailModal" class="modal-overlay">
+  <div class="modal-card wide-card">
+    <button class="modal-close" data-close="detailModal" aria-label="قفل">✖</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- ===================== نافذة إضافة أول عمل ===================== -->
+<div id="guideModal" class="modal-overlay">
+  <div class="modal-card wide-card">
+    <button class="modal-close" data-close="guideModal" aria-label="قفل">✖</button>
+    <h3 class="modal-title">📖 إضافة أول عمل</h3>
+    <ol class="guide-list">
+      <li>افتح <b>console.firebase.google.com</b> واختار مشروعك.</li>
+      <li>من <b>Realtime Database</b> اضغط على تبويب <b>Data</b>.</li>
+      <li>اعمل عقدة اسمها <b>titles</b>، وجواها عقدة لكل عمل (اسمها أي حاجة إنجليزي زي <b>work1</b>).</li>
+      <li>جوا كل عمل حط الحقول اللي تحت، و<b>episodes</b> جواها كل حلقة.</li>
+    </ol>
+    <pre class="code-block">{
+  "titles": {
+    "work1": {
+      "title": "اسم العمل",
+      "type": "الأنمي",
+      "status": "مستمرة",
+      "desc": "وصف قصير للعمل",
+      "cover": "رابط صورة الغلاف",
+      "ts": 1735000000000,
+      "tags": { "t1": "أكشن", "t2": "مغامرة" },
+      "episodes": {
+        "ep1": { "title": "الحلقة 1", "url": "رابط الحلقة" },
+        "ep2": { "title": "الحلقة 2", "url": "رابط الحلقة" }
+      }
+    }
+  }
+}</pre>
+    <p class="guide-note">type: الأنمي / المسلسلات / الأفلام / المانجا والمانهو — و status: مستمرة / مكتملة.<br>
+مشاهدات العمل بتتسجل لوحدها في عقدة <b>views</b>، والتقييمات في <b>ratings</b> — مش محتاج تلمسهم.<br>
+أسرع طريقة: من ⋮ فوق في Realtime Database ← Import JSON ← اختار ملف <b>sample-data.json</b> اللي في الفولدر، وبعدين عدّل الأسماء أو امسحه.</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

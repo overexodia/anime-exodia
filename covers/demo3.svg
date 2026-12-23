@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" width="400" height="560">
+  <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/>
+  </linearGradient></defs>
+  <rect width="400" height="560" fill="url(#g3)"/>
+  <circle cx="320" cy="90" r="120" fill="rgba(255,255,255,0.08)"/>
+  <circle cx="70" cy="470" r="150" fill="rgba(0,0,0,0.18)"/>
+  <text x="200" y="300" text-anchor="middle" font-family="Changa, sans-serif" font-size="42" font-weight="800" fill="#ffffff">عمل تجريبي ٣</text>
+</svg>

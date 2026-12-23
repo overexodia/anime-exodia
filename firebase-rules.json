@@ -1,0 +1,39 @@
+{
+  "rules": {
+    ".read": true,
+
+    "titles": {
+      ".write": false
+    },
+
+    "views": {
+      "$title": {
+        ".write": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000 && (data.val() == null || newData.val() >= data.val())"
+      }
+    },
+
+    "ratings": {
+      "$title": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid && newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+        }
+      }
+    },
+
+    "users": {
+      "$uid": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === $uid",
+        "xp": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "username": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 30"
+        },
+        "bio": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        }
+      }
+    }
+  }
+}
