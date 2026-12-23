@@ -26,7 +26,6 @@
     border-radius: 9px; padding: 7px 11px; font-family: inherit; font-size: 12px; cursor: pointer; }
   .ad-mini.danger { border-color: rgba(220,38,38,.5); color: #fca5a5; }
   .ad-mini.on { background: var(--btn-primary); border-color: var(--btn-primary); color: #fff; }
-  .ad-mini:active { transform: scale(.97); }
   .ad-badge { display: inline-block; min-width: 17px; padding: 0 5px; margin-right: 4px; border-radius: 9px;
     background: var(--accent-color); color: #fff; font-size: 10px; line-height: 17px; text-align: center; }
   .ad-badge.gray { background: #4b5563; }
@@ -155,6 +154,81 @@
   .toast button { background: var(--btn-primary); border: 0; color: #fff; border-radius: 8px;
     padding: 5px 10px; font-family: inherit; font-size: 12px; cursor: pointer; }
   .low .ad-thumb, .low #edCoverPrev { display: none !important; }
+  /* ================= طبقة العمق (3D) ================= */
+  html { background: #0b0f19; }
+  :root { --sy: 0px;
+    --lift-1: 0 2px 4px rgba(0,0,0,.45), 0 10px 22px -14px rgba(0,0,0,.9);
+    --lift-2: 0 3px 6px rgba(0,0,0,.5), 0 18px 34px -20px rgba(0,0,0,.95); }
+
+  body::before {
+    content: ""; position: fixed; inset: -25% -12%; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(58% 42% at 72% 8%, rgba(255,71,87,.16), transparent 62%),
+      radial-gradient(52% 40% at 18% 58%, rgba(79,70,229,.18), transparent 66%),
+      radial-gradient(46% 36% at 82% 88%, rgba(34,211,238,.10), transparent 70%);
+    transform: translate3d(0, calc(var(--sy) * .35), 0);
+  }
+
+  .ad-card, .ad-top, .ad-gate, .sheet, .ad-row {
+    background-image: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,0) 48%);
+    border-color: rgba(255,255,255,.10);
+    border-top-color: rgba(255,255,255,.17);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -1px 0 rgba(0,0,0,.55), var(--lift-1);
+  }
+  .ad-card { box-shadow: inset 0 1px 0 rgba(255,255,255,.09), inset 0 -1px 0 rgba(0,0,0,.6), var(--lift-2); }
+  .ad-row { box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 6px 14px -10px rgba(0,0,0,.85); }
+  .ad-row.sel { box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 0 0 1px rgba(255,71,87,.35), 0 10px 20px -14px rgba(255,71,87,.5); }
+  .ad-gate { box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 20px 40px -22px rgba(0,0,0,1); }
+
+  .has-3d .ad-top { transform: translate3d(0, calc(var(--sy) * -.035), 0); }
+
+  .ad-save-bar {
+    padding: 10px 8px 6px 8px; border-radius: 14px 14px 0 0;
+    background: linear-gradient(180deg, rgba(19,26,41,.94), rgba(11,15,25,.99));
+    box-shadow: 0 -10px 26px -16px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.06);
+  }
+
+  .sheet { border-radius: 20px 20px 0 0;
+    box-shadow: 0 -20px 44px -20px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.09); }
+  .sheet::before {
+    content: ""; position: absolute; top: 8px; left: 50%; width: 44px; height: 4px;
+    margin-left: -22px; border-radius: 4px; background: rgba(255,255,255,.18);
+  }
+
+  .ad-mini, .btn-primary, .btn-danger, .chip, .sheet-x, .ad-ep-btns button, .ep-thumb {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 0 rgba(0,0,0,.5), 0 6px 12px -9px rgba(0,0,0,.85);
+    transition: transform .12s ease, box-shadow .12s ease, border-color .2s ease;
+  }
+  .ad-mini:active, .btn-primary:active, .btn-danger:active, .chip:active,
+  .sheet-x:active, .ad-ep-btns button:active, .ep-thumb:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 3px 8px rgba(0,0,0,.6), 0 1px 0 rgba(255,255,255,.04);
+  }
+
+  .has-3d #adEditor .ad-card { transform-style: preserve-3d; transition: transform .42s cubic-bezier(.2,.9,.2,1); }
+  .has-3d #adEditor .ad-card.tilting {
+    transition: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 26px 46px -22px rgba(0,0,0,1);
+  }
+  .no-3d body::before { transform: none; }
+  .no-3d .ad-top { transform: none; }
+
+  /* ---------- غلاف الحلقة ---------- */
+  .ep-actions { display: flex; gap: 5px; margin: 5px 0 0 0; flex-wrap: nowrap; }
+  .ep-actions .ad-mini { flex: 1 1 0; min-width: 0; padding: 8px 4px; text-align: center; font-size: 11px; }
+  .ep-actions .ad-mini.icon { flex: 0 0 34px; padding: 8px 0; }
+  .ad-ep-mid { display: flex; gap: 6px; align-items: center; }
+  .ad-ep-mid .ad-ep-url { flex: 1; min-width: 0; }
+  .ep-thumb {
+    width: 50px; height: 50px; flex: 0 0 50px; border-radius: 9px; padding: 0; overflow: hidden;
+    background: #1f2937; border: 1px solid #374151; color: #9ca3af; font-size: 17px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative;
+  }
+  .ep-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ep-thumb .x {
+    position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 0 0 8px 0;
+    background: rgba(0,0,0,.78); color: #fff; font-size: 10px; line-height: 18px; text-align: center;
+  }
 </style>
 </head>
 <body>
@@ -306,6 +380,7 @@
         <button class="ad-mini" id="edAddEp" type="button">＋ إضافة حلقة</button>
         <div class="ad-hint" style="margin-top:9px">الترتيب من فوق لتحت هو اللي هيظهر على الموقع — ▲ ▼ لتغييره.<br>رفع الفيديو لحد ١٠٠ ميجا. الأطول من كده: ارفعه على يوتيوب (غير مدرج) وحط اللينك في خانة الحلقة.</div>
         <input type="file" id="edEpFile" accept="video/*,image/*" class="hidden">
+        <input type="file" id="edThumbFile" accept="image/*" class="hidden">
       </div>
 
       <div class="ad-save-bar">
@@ -540,7 +615,7 @@ var FB_CONFIG = {
     mode: "all", q: "", sort: "new",
     editing: null, eps: [], dirty: false,
     low: LS.get("ad_low", false),
-    coverXhr: null, epXhr: null, epTarget: -1,
+    coverXhr: null, epXhr: null, epTarget: -1, thumbTarget: -1, thumbXhr: null,
     lastEdit: LS.get("ad_lastedit", {}),
     lastLoad: 0, loadedOnce: false
   };
@@ -556,10 +631,10 @@ var FB_CONFIG = {
     var raw = t && t.episodes;
     if (!raw) return [];
     var list = Array.isArray(raw)
-      ? raw.map(function (ep) { var o = { key: null }; for (var k in ep) o[k] = ep[k]; return o; })
+      ? raw.map(function (ep) { var o = { key: null, thumb: "" }; for (var k in ep) o[k] = ep[k]; o.thumb = o.thumb || ""; return o; })
       : Object.keys(raw).map(function (k) {
           var ep = raw[k] || {};
-          return { key: k, title: ep.title || "", url: ep.url || "", num: ep.num || "", ts: num(ep.ts) };
+          return { key: k, title: ep.title || "", url: ep.url || "", num: ep.num || "", thumb: ep.thumb || "", ts: num(ep.ts) };
         });
     return list.filter(function (e) { return e && (e.title || e.url); })
       .sort(function (a, b) { return num(a.ts) - num(b.ts); });
@@ -825,7 +900,7 @@ var FB_CONFIG = {
     $("#edTags").value = tagsText(src.tags);
 
     S.eps = epList(src).map(function (e) {
-      return { key: e.key, title: e.title || "", url: e.url || "", num: e.num || "" };
+      return { key: e.key, title: e.title || "", url: e.url || "", num: e.num || "", thumb: e.thumb || "" };
     });
 
     renderEps();
@@ -864,7 +939,7 @@ var FB_CONFIG = {
       $("#edCover").value = d.cover || "";
       $("#edAlt").value = d.alt || "";
       $("#edTags").value = tagsText(d.tags);
-      S.eps = epList(d).map(function (e) { return { key: e.key, title: e.title, url: e.url, num: e.num || "" }; });
+      S.eps = epList(d).map(function (e) { return { key: e.key, title: e.title, url: e.url, num: e.num || "", thumb: e.thumb || "" }; });
       renderEps(); updateCoverPrev(); refreshEditorWarnings();
       toast("اتسترجع الشغل");
     });
@@ -900,6 +975,8 @@ var FB_CONFIG = {
       var key = ep.key || ("ep" + Date.now().toString(36) + n);
       var obj = { title: tt || ("الحلقة " + n), url: uu, ts: n };
       if (nn) obj.num = nn;
+      var th = String(ep.thumb || "").trim();
+      if (th) obj.thumb = th;
       epObj[key] = obj;
     });
     o.episodes = epObj;
@@ -1027,6 +1104,12 @@ var FB_CONFIG = {
     }
     box.innerHTML = S.eps.map(function (ep, i) {
       var w = epWarns(i);
+      var th = String(ep.thumb || "").trim();
+      var thumb = '<button class="ep-thumb" data-act="thumb" type="button" title="غلاف الحلقة">' +
+        (th
+          ? '<img src="' + esc(th) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"><span class="x" data-act="thumb-del">✖</span>'
+          : "📷") +
+        "</button>";
       return '<div class="ad-ep" data-i="' + i + '">' +
         '<div class="ad-ep-top">' +
           '<input class="ad-ep-num" data-f="num" type="text" value="' + esc(ep.num || "") + '" placeholder="' + (i + 1) + '">' +
@@ -1037,12 +1120,15 @@ var FB_CONFIG = {
             '<button data-act="del" type="button" title="حذف">✖</button>' +
           "</span>" +
         "</div>" +
-        '<input class="field ad-ep-url" data-f="url" type="text" dir="ltr" placeholder="رابط الحلقة" value="' + esc(ep.url || "") + '">' +
-        '<div class="ad-line" style="margin:5px 0 0 0">' +
-          '<button class="ad-mini" data-act="up-file" type="button" style="flex:0 0 auto">⬆ رفع</button>' +
-          '<button class="ad-mini" data-act="open" type="button" style="flex:0 0 auto">🔗 فتح</button>' +
-          '<button class="ad-mini" data-act="copy" type="button" style="flex:0 0 auto">⧉ نسخ</button>' +
-          '<button class="ad-mini" data-act="move" type="button" style="flex:0 0 auto">⇄ نقل</button>' +
+        '<div class="ad-ep-mid">' + thumb +
+          '<input class="field ad-ep-url" data-f="url" type="text" dir="ltr" placeholder="رابط الحلقة" value="' + esc(ep.url || "") + '">' +
+        "</div>" +
+        '<div class="ep-actions">' +
+          '<button class="ad-mini" data-act="up-file" type="button">⬆ رفع</button>' +
+          '<button class="ad-mini" data-act="thumb-menu" type="button">🖼 غلاف</button>' +
+          '<button class="ad-mini icon" data-act="open" type="button">↗</button>' +
+          '<button class="ad-mini icon" data-act="copy" type="button">⧉</button>' +
+          '<button class="ad-mini icon" data-act="move" type="button">⇄</button>' +
         "</div>" +
         '<div class="up-row" style="display:none">' +
           '<div class="up-bar"><div class="up-fill"></div></div>' +
@@ -1055,7 +1141,7 @@ var FB_CONFIG = {
   }
 
   function addEpisode(data) {
-    S.eps.push({ key: null, title: (data && data.title) || "", url: (data && data.url) || "", num: (data && data.num) || "" });
+    S.eps.push({ key: null, title: (data && data.title) || "", url: (data && data.url) || "", num: (data && data.num) || "", thumb: (data && data.thumb) || "" });
     S.dirty = true;
   }
 
@@ -1454,6 +1540,92 @@ var FB_CONFIG = {
     });
   }
 
+  /* ---------- غلاف الحلقة ---------- */
+  function uploadThumb(i, file) {
+    if (!cloudOk()) { toast(cloudMsg(), true); return; }
+    if (!/^image\//.test(file.type)) { toast("اختار صورة", true); return; }
+    if (file.size > 40 * 1024 * 1024) { toast("الصورة أكبر من ٤٠ ميجا — صغّرها من معرض الصور الأول", true); return; }
+    var row = $('.ad-ep[data-i="' + i + '"] .up-row');
+    if (!row) return;
+    var fill = row.querySelector(".up-fill"), msg = row.querySelector(".up-msg");
+    var cancel = row.querySelector('[data-act="cancel-up"]');
+    row.style.display = "flex";
+    fill.style.width = "0%";
+    msg.className = "up-msg";
+    msg.textContent = "بيصغّر غلاف الحلقة… (" + sizeText(file.size) + ")";
+    cancel.style.display = "none";
+
+    compressImage(file, 900, 0.8, function (out) {
+      var send = (out && out.blob) ? toFile(out.blob, "thumb.webp") : file;
+      msg.textContent = (out && out.blob)
+        ? "اتصغّر لـ " + out.w + "×" + out.h + " (" + sizeText(out.blob.size) + ") — بيرفع…"
+        : "بيرفع… (" + sizeText(file.size) + ")";
+      fill.style.width = "10%";
+      cancel.style.display = "inline-block";
+
+      S.thumbXhr = uploadFile(send, {
+        onProgress: function (p) {
+          fill.style.width = Math.max(10, p) + "%";
+          msg.textContent = p + "% من " + sizeText(send.size);
+        },
+        onDone: function (body) {
+          S.eps[i].thumb = body.secure_url;
+          S.dirty = true;
+          renderEps();
+          toast("اترفع غلاف الحلقة ✓");
+        },
+        onFail: function (m) {
+          fill.style.width = "0%";
+          msg.className = "up-msg bad";
+          msg.textContent = m;
+          cancel.style.display = "none";
+        },
+        onAbort: function () {
+          fill.style.width = "0%";
+          msg.className = "up-msg bad";
+          msg.textContent = "اتلغى";
+          cancel.style.display = "none";
+        }
+      });
+    });
+  }
+
+  function thumbSheet(i) {
+    var ep = S.eps[i] || {};
+    var html =
+      '<div class="ad-hint">غلاف صغير للحلقة (اختياري). ترفعه من الموبايل أو تحط رابط جاهز.</div>' +
+      '<div class="ad-line"><button class="btn-primary" data-a="up" type="button">📷 رفع صورة من الموبايل</button></div>' +
+      '<input id="thumbUrlIn" class="field" type="text" dir="ltr" placeholder="https://..." value="' + esc(ep.thumb || "") + '">' +
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="save" type="button">حفظ الرابط</button>' +
+        (ep.thumb ? '<button class="ad-mini danger" data-a="del" type="button">شيل الغلاف</button>' : "") +
+      '</div>';
+    openSheet("غلاف الحلقة: " + clip(ep.title || "حلقة", 18), html, function (a) {
+      if (a === "up") {
+        closeSheet();
+        S.thumbTarget = i;
+        $("#edThumbFile").value = "";
+        $("#edThumbFile").click();
+        return;
+      }
+      if (a === "save") {
+        S.eps[i].thumb = $("#thumbUrlIn").value.trim();
+        S.dirty = true;
+        renderEps();
+        closeSheet();
+        toast("اتحفظ غلاف الحلقة");
+        return;
+      }
+      if (a === "del") {
+        S.eps[i].thumb = "";
+        S.dirty = true;
+        renderEps();
+        closeSheet();
+        toast("اتشال غلاف الحلقة");
+      }
+    });
+  }
+
   /* ================= الشيت ================= */
   var sheetHandler = null;
 
@@ -1776,6 +1948,7 @@ var FB_CONFIG = {
           if (/[\u0600-\u06FF]/.test(u)) out.push({ lvl: "err", id: id, msg: "حروف عربية في رابط: " + clip(u, 28) });
           if (!/^https?:\/\//i.test(u)) out.push({ lvl: "warn", id: id, msg: "الرابط مش http: " + clip(u, 28) });
         }
+        if (!String(ep.thumb || "").trim()) out.push({ lvl: "warn", id: id, msg: "حلقة من غير غلاف: " + (ep.title || "") });
         var nmn = normName(ep.title);
         if (nmn && names[nmn]) out.push({ lvl: "warn", id: id, msg: "اسم حلقة مكرر: " + ep.title });
         names[nmn] = 1;
@@ -1971,10 +2144,10 @@ var FB_CONFIG = {
   }
 
   function exportEpisodesCsv() {
-    var rows = [["title", "title_id", "episode", "url"]];
+    var rows = [["title", "title_id", "episode", "url", "thumb"]];
     Object.keys(S.titles).forEach(function (id) {
       var t = S.titles[id];
-      epList(t).forEach(function (e) { rows.push([t.title || "", id, e.title || "", e.url || ""]); });
+      epList(t).forEach(function (e) { rows.push([t.title || "", id, e.title || "", e.url || "", e.thumb || ""]); });
     });
     downloadFile("episodes-" + fmtDay() + ".csv", toCsv(rows), "text/csv;charset=utf-8");
     toast("CSV الحلقات بينزل");
@@ -2629,6 +2802,21 @@ var FB_CONFIG = {
       var act = btn.getAttribute("data-act");
       var ep = S.eps[i] || {};
 
+      if (act === "thumb") {
+        if (e.target.closest(".x")) {
+          S.eps[i].thumb = "";
+          S.dirty = true;
+          renderEps();
+          toast("اتشال غلاف الحلقة");
+          return;
+        }
+        S.thumbTarget = i;
+        $("#edThumbFile").value = "";
+        $("#edThumbFile").click();
+        return;
+      }
+      if (act === "thumb-menu") { thumbSheet(i); return; }
+
       if (act === "up" && i > 0) { var a = S.eps[i - 1]; S.eps[i - 1] = S.eps[i]; S.eps[i] = a; S.dirty = true; renderEps(); }
       if (act === "down" && i < S.eps.length - 1) { var b = S.eps[i + 1]; S.eps[i + 1] = S.eps[i]; S.eps[i] = b; S.dirty = true; renderEps(); }
       if (act === "del") { S.eps.splice(i, 1); S.dirty = true; renderEps(); }
@@ -2654,6 +2842,13 @@ var FB_CONFIG = {
       if (!f) return;
       if (S.epTarget < 0) return;
       startEpUpload(S.epTarget, f);
+    });
+
+    $("#edThumbFile").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      if (S.thumbTarget < 0) return;
+      uploadThumb(S.thumbTarget, f);
     });
 
     /* الشيت */
@@ -2701,6 +2896,73 @@ var FB_CONFIG = {
     }, { passive: true });
   }
 
+  /* ================= طبقة العمق ================= */
+  function init3D() {
+    var low = false;
+    try {
+      if ((navigator.hardwareConcurrency || 4) <= 4) low = true;
+      if (navigator.deviceMemory && navigator.deviceMemory <= 3) low = true;
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) low = true;
+    } catch (e) {}
+    document.body.classList.add(low ? "no-3d" : "has-3d");
+    if (low) return;
+
+    /* بارالاكس خفيف: الخلفية والهيدر بس */
+    var lastSy = -1;
+    function paint() {
+      var y = Math.min(window.scrollY || 0, 280);
+      if (Math.abs(y - lastSy) < 6) return;
+      lastSy = y;
+      document.documentElement.style.setProperty("--sy", y + "px");
+    }
+    window.addEventListener("scroll", paint, { passive: true });
+    paint();
+
+    /* ميل بسيط للكروت مع الإصبع أو الماوس */
+    var tiltEl = null, rect = null, MAX = 4.5;
+
+    function move(x, y) {
+      if (!tiltEl || !rect) return;
+      var px = Math.max(-0.5, Math.min(0.5, (x - rect.left) / rect.width - 0.5));
+      var py = Math.max(-0.5, Math.min(0.5, (y - rect.top) / rect.height - 0.5));
+      tiltEl.style.transform = "perspective(950px) rotateX(" + (-py * MAX).toFixed(2) +
+        "deg) rotateY(" + (px * MAX).toFixed(2) + "deg)";
+    }
+
+    function end() {
+      if (!tiltEl) return;
+      var el = tiltEl;
+      tiltEl = null;
+      rect = null;
+      el.classList.remove("tilting");
+      el.style.transform = "";
+    }
+
+    document.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.closest("button, .ep-thumb, .chip, select")) return;
+      var card = t.closest("#adEditor .ad-card");
+      if (!card) return;
+      tiltEl = card;
+      rect = card.getBoundingClientRect();
+      card.classList.add("tilting");
+      move(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener("pointermove", function (e) {
+      if (!tiltEl) return;
+      move(e.clientX, e.clientY);
+    }, { passive: true });
+
+    ["pointerup", "pointercancel", "pointerleave", "touchend"].forEach(function (ev) {
+      document.addEventListener(ev, end, { passive: true });
+    });
+    window.addEventListener("blur", end);
+    window.addEventListener("scroll", function () { if (tiltEl) end(); }, { passive: true });
+  }
+
   /* ================= التشغيل ================= */
   function init() {
     try {
@@ -2710,6 +2972,7 @@ var FB_CONFIG = {
     document.body.classList.toggle("low", !!S.low);
 
     bindEvents();
+    init3D();
 
     var cache = LS.get("ad_cache", null);
     if (cache && cache.titles) {
