@@ -778,6 +778,144 @@ window.FB_CONFIG = {
         loop();
     }
 
+
+    /* ---------- طبقة العمق 3D (ميل باللمس + بارالاكس خفيف) ---------- */
+    function init3D() {
+        var root = document.documentElement;
+        var grid = $("#mangaGrid");
+        if (!grid) return;
+
+        var MAX_CARDS = 30;
+        var force = /[?&]fx=on(&|$)/.test(location.search);
+        var fxLow = false;
+        var probed = false;
+
+        function markLow() {
+            if (fxLow || force) return;
+            fxLow = true;
+            document.body.classList.add("fx-low");
+        }
+
+        if (!force && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) markLow();
+
+        /* ---- ميل الكارت مع الصباع أو الماوس ---- */
+        var active = null;
+        var box = null;
+        var gain = 7;
+        var px = 0, py = 0, downX = 0, downY = 0;
+
+        function clearTilt(card) {
+            if (!card) return;
+            card.classList.remove("tilt-on");
+            card.style.removeProperty("--rx");
+            card.style.removeProperty("--ry");
+            card.style.removeProperty("--mx");
+            card.style.removeProperty("--my");
+        }
+
+        function reset() {
+            clearTilt(active);
+            active = null;
+            box = null;
+        }
+
+        function paint() {
+            if (!active || !box) return;
+            var cx = box.left + box.width / 2;
+            var cy = box.top + box.height / 2;
+            var dx = Math.max(-1, Math.min(1, (px - cx) / (box.width / 2)));
+            var dy = Math.max(-1, Math.min(1, (py - cy) / (box.height / 2)));
+            active.style.setProperty("--ry", (dx * gain).toFixed(2) + "deg");
+            active.style.setProperty("--rx", (-dy * gain).toFixed(2) + "deg");
+            active.style.setProperty("--mx", (px - box.left).toFixed(0) + "px");
+            active.style.setProperty("--my", (py - box.top).toFixed(0) + "px");
+        }
+
+        function activate(card, x, y, deg) {
+            if (fxLow || !card) return;
+            if ($$(".manga-card").length > MAX_CARDS) return;
+            px = x; py = y;
+            if (active === card) { paint(); return; }
+            reset();
+            active = card;
+            gain = deg;
+            card.classList.remove("reveal", "in");
+            card.classList.add("tilt-on");
+            box = card.getBoundingClientRect();
+            paint();   /* أول لمسة تتطبق فورًا من غير ما تستنى فريم */
+        }
+
+        function cardOf(e) {
+            var t = e.target;
+            return t && t.closest ? t.closest(".manga-card") : null;
+        }
+
+        grid.addEventListener("pointerdown", function (e) {
+            var card = cardOf(e);
+            if (!card) return;
+            downX = e.clientX; downY = e.clientY;
+            if (e.pointerType !== "mouse") activate(card, e.clientX, e.clientY, 4);
+        }, { passive: true });
+
+        grid.addEventListener("pointermove", function (e) {
+            var card = cardOf(e);
+            if (e.pointerType === "mouse") {
+                if (card) activate(card, e.clientX, e.clientY, 7);
+                else reset();
+                return;
+            }
+            if (!active || card !== active) return;
+            if (Math.abs(e.clientX - downX) > 10 || Math.abs(e.clientY - downY) > 10) { reset(); return; }
+            px = e.clientX; py = e.clientY;
+            paint();
+        }, { passive: true });
+
+        grid.addEventListener("pointerup", reset, { passive: true });
+        grid.addEventListener("pointercancel", reset, { passive: true });
+        grid.addEventListener("pointerleave", function (e) {
+            if (e.pointerType === "mouse" || !active) reset();
+        }, { passive: true });
+
+        /* ---- بارالاكس خفيف ---- */
+        var lastY = -1;
+
+        function onScroll() {
+            if (fxLow) return;
+            var y = window.scrollY || window.pageYOffset || 0;
+            if (Math.abs(y - lastY) < 2) return;
+            lastY = y;
+            root.style.setProperty("--par-bg", (y * 0.18).toFixed(1) + "px");
+            if (y < 300) root.style.setProperty("--par-hdr", (-y * 0.30).toFixed(1) + "px");
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        /* ---- قياس خفيف: جهاز مش ماسك الفريمات = ظل ثابت بدون حركة ---- */
+        function probe() {
+            if (probed || fxLow) return;
+            var samples = [];
+            var last = 0;
+            function tick(now) {
+                if (probed || fxLow) return;
+                if (last) {
+                    var dt = now - last;
+                    if (dt > 0 && dt < 400) samples.push(dt);
+                }
+                last = now;
+                if (samples.length >= 30) {
+                    probed = true;
+                    samples.sort(function (a, b) { return a - b; });
+                    if (samples[Math.floor(samples.length / 2)] > 40) markLow();
+                    return;
+                }
+                requestAnimationFrame(tick);
+            }
+            setTimeout(function () { if (!probed && !fxLow) requestAnimationFrame(tick); }, 1600);
+        }
+        probe();
+    }
+
     /* ---------- التشغيل ---------- */
     document.addEventListener("DOMContentLoaded", function () {
         initTheme();
@@ -786,6 +924,7 @@ window.FB_CONFIG = {
         initProgressBar();
         initControls();
         initBottomBar();
+        init3D();
         startParticles();
         loadData();
 

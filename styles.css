@@ -80,16 +80,31 @@ header {
     padding: 35px 20px 25px 20px;
     text-align: center;
     position: relative;
+    z-index: 20;
     border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    background: rgba(11, 15, 25, 0.35);
+    background: linear-gradient(180deg, rgba(19,26,44,.86) 0%, rgba(13,18,31,.66) 62%, rgba(11,15,25,.52) 100%);
+    background-size: 100% 240%;
+    background-position: 50% calc(50% + var(--par-hdr, 0px));
+    backdrop-filter: blur(16px) saturate(1.25);
+    -webkit-backdrop-filter: blur(16px) saturate(1.25);
+    box-shadow:
+        0 1px 0 rgba(255,255,255,.07) inset,
+        0 -1px 0 rgba(0,0,0,.55) inset,
+        0 2px 0 rgba(0,0,0,.30),
+        0 14px 30px -16px rgba(0,0,0,.95);
 }
-[data-theme="light"] header { background: rgba(255,255,255,0.5); }
+[data-theme="light"] header {
+    background: linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(248,250,252,.84) 70%, rgba(245,247,250,.78) 100%);
+    box-shadow:
+        0 1px 0 rgba(255,255,255,.95) inset,
+        0 -1px 0 rgba(17,24,39,.06) inset,
+        0 12px 26px -18px rgba(17,24,39,.55);
+}
 
 .bg-title {
     position: fixed;
     top: 50%; left: 0; right: 0;
-    transform: translateY(-50%);
+    transform: translateY(calc(-50% + var(--par-bg, 0px)));
     text-align: center;
     z-index: -1;
     pointer-events: none;
@@ -173,8 +188,21 @@ header {
     font-size: 14px;
     font-family: "Changa", sans-serif;
     outline: none;
+    box-shadow:
+        0 1px 0 rgba(255,255,255,.07) inset,
+        0 1px 2px rgba(0,0,0,.45),
+        0 10px 20px -12px rgba(0,0,0,.85);
+    transition: box-shadow .25s ease, transform .18s ease, border-color .3s;
 }
-.search-box:focus { border-color: var(--accent-color); }
+.search-box:focus {
+    border-color: var(--accent-color);
+    transform: translateY(-1px);
+    box-shadow:
+        0 1px 0 rgba(255,255,255,.09) inset,
+        0 2px 4px rgba(0,0,0,.45),
+        0 16px 26px -14px rgba(0,0,0,.9),
+        0 0 0 3px rgba(255,71,87,.16);
+}
 .search-box::placeholder { color: var(--text-muted); }
 
 .sort-sel {
@@ -306,11 +334,12 @@ header {
     backdrop-filter: blur(10px);
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    box-shadow: var(--d1);
     display: flex;
     flex-direction: column;
     border: 1px solid var(--border-color);
     position: relative;
+    transform-style: preserve-3d;
     transition: box-shadow 0.3s, border-color 0.3s, transform 0.5s, opacity 0.5s;
 }
 .manga-card:hover,
@@ -321,7 +350,7 @@ header {
 .manga-card.reveal { opacity: 0; transform: translateY(18px); }
 .manga-card.reveal.in { opacity: 1; transform: none; }
 
-.image-container { position: relative; width: 100%; height: 220px; background: rgba(0,0,0,0.25); }
+.image-container { position: relative; z-index: 1; width: 100%; height: 220px; background: rgba(0,0,0,0.25); }
 .image-container img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
 
 .badge-type {
@@ -503,7 +532,7 @@ footer {
     background: rgba(11, 15, 25, 0.92);
     backdrop-filter: blur(14px);
     border-top: 1px solid var(--border-color);
-    box-shadow: 0 -6px 20px rgba(0,0,0,0.45);
+    box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 -1px 0 rgba(0,0,0,.5) inset, 0 -8px 24px rgba(0,0,0,.5);
     z-index: 9500;
 }
 [data-theme="light"] .bottom-bar { background: rgba(255,255,255,0.94); }
@@ -885,4 +914,120 @@ html[data-skin="ninja"] .manga-card:hover { box-shadow: 0 0 18px rgba(34,211,238
     max-width: 90%;
     text-align: center;
     box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}
+
+/* ==========================================================
+   طبقة العمق (3D) — ظلال متعددة + ميل مع اللمس + بارالاكس خفيف
+   كل الحاجات هنا transforms و ظلال بس: مفيش WebGL ولا مكتبات،
+   والحركة بتتقفل لوحدها على الأجهزة البطيئة (body.fx-low).
+   ========================================================== */
+
+:root {
+    --d1: 0 1px 0 rgba(255,255,255,.06) inset,
+          0 1px 2px rgba(0,0,0,.50),
+          0 8px 18px -8px rgba(0,0,0,.70);
+    --d2: 0 1px 0 rgba(255,255,255,.10) inset,
+          0 2px 5px rgba(0,0,0,.45),
+          0 22px 38px -18px rgba(0,0,0,.92);
+    --d-press: 0 1px 0 rgba(255,255,255,.04) inset,
+               0 1px 1px rgba(0,0,0,.50),
+               0 4px 10px -6px rgba(0,0,0,.65);
+    --par-bg: 0px;
+    --par-hdr: 0px;
+}
+[data-theme="light"] {
+    --d1: 0 1px 0 rgba(255,255,255,.95) inset,
+          0 1px 2px rgba(17,24,39,.10),
+          0 10px 20px -12px rgba(17,24,39,.30);
+    --d2: 0 1px 0 rgba(255,255,255,.98) inset,
+          0 2px 6px rgba(17,24,39,.12),
+          0 24px 40px -20px rgba(17,24,39,.42);
+    --d-press: 0 1px 0 rgba(255,255,255,.85) inset,
+               0 1px 2px rgba(17,24,39,.16),
+               0 4px 10px -6px rgba(17,24,39,.22);
+}
+
+/* لمعة بتتحرك مع الصباع جوه الكارت — بتظهر بس على الكارت اللي بيتلمس */
+.manga-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity .28s ease;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(255,255,255,.16), rgba(255,255,255,0) 62%);
+}
+[data-theme="light"] .manga-card::before {
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%),
+                rgba(255,255,255,.55), rgba(255,255,255,0) 62%);
+}
+
+/* الكارت: عمق + ميل 3D */
+.manga-grid .manga-card {
+    box-shadow: var(--d1);
+    transition: transform .45s cubic-bezier(.22,.8,.28,1), box-shadow .28s ease, border-color .3s;
+}
+.manga-grid .manga-card.tilt-on {
+    z-index: 3;
+    will-change: transform;
+    transform: perspective(900px)
+               rotateX(var(--rx, 0deg))
+               rotateY(var(--ry, 0deg))
+               translateZ(6px);
+    box-shadow: var(--d2), 0 0 22px rgba(255,71,87,.30), 0 0 44px rgba(79,70,229,.20);
+    border-color: rgba(255,71,87,.55);
+    transition-duration: .12s, .28s, .3s;
+}
+.manga-grid .manga-card.tilt-on::before { opacity: 1; }
+
+/* الضغط: الكارت بينزل لجوه بدل ما لونه يتغير بس */
+.manga-grid .manga-card:active {
+    transform: perspective(900px)
+               rotateX(var(--rx, 0deg))
+               rotateY(var(--ry, 0deg))
+               scale(.985)
+               translateZ(2px);
+    box-shadow: var(--d-press);
+    transition-duration: .1s, .2s, .3s;
+}
+
+/* الأزرار: عمق + ضغط لجوه */
+.btn-primary, .btn-danger, .chapter-btn, .category-btn, .filter-btn,
+.theme-toggle, .xtra-btn, .share-float, .bb-item, .fav-btn, .trending-item {
+    box-shadow: var(--d1);
+    transition: transform .12s ease, box-shadow .2s ease,
+                background-color .3s, color .3s, border-color .3s;
+}
+.btn-primary:active, .btn-danger:active, .chapter-btn:active,
+.category-btn:active, .filter-btn:active, .theme-toggle:active,
+.xtra-btn:active, .share-float:active, .bb-item:active,
+.fav-btn:active, .trending-item:active {
+    transform: translateY(1px) scale(.985);
+    box-shadow: var(--d-press);
+}
+.category-btn:hover { transform: translateY(-2px); box-shadow: var(--d2); }
+
+/* عناصر عايمة فوق المحتوى: توهج خفيف يبان إنها مرفوعة */
+.bottom-bar { background-color: rgba(11, 15, 25, 0.92); }
+[data-theme="light"] .bottom-bar { background-color: rgba(255,255,255,0.94); }
+
+/* أجهزة بطيئة أو حركة مقللة: عمق ثابت من غير أي حركة */
+body.fx-low .manga-grid .manga-card.tilt-on,
+body.fx-low .manga-grid .manga-card:active {
+    transform: none;
+    box-shadow: var(--d1);
+    border-color: var(--border-color);
+}
+body.fx-low .manga-card::before { display: none; }
+body.fx-low .bg-title { transform: translateY(-50%); }
+
+@media (prefers-reduced-motion: reduce) {
+    .manga-grid .manga-card,
+    .manga-grid .manga-card.tilt-on,
+    .manga-grid .manga-card:active { transform: none; transition: box-shadow .2s, border-color .3s; }
+    .manga-card::before { display: none; }
+    .bg-title { transform: translateY(-50%) !important; }
 }
