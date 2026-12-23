@@ -11,108 +11,160 @@
 <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-  body { padding-bottom: 26px; }
-  .ad-wrap { max-width: 640px; margin: 0 auto; padding: 16px; }
-  .ad-top {
-    padding: 12px 14px; margin-bottom: 14px;
-    background: var(--header-bg); border: 1px solid var(--border-color); border-radius: 14px;
-  }
-  .ad-top-row { display: flex; align-items: center; gap: 10px; }
-  .ad-top h1 { margin: 0; font-size: 15px; color: var(--accent-color); flex: 1; }
-  .ad-who {
-    display: inline-block; margin-top: 9px;
-    font-size: 11px; color: #22d3ee; direction: ltr; text-align: left;
-    background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.3);
-    border-radius: 20px; padding: 3px 10px; word-break: break-all;
-  }
-  .ad-mini {
-    background: rgba(255,255,255,.07); border: 1px solid var(--border-color);
-    color: var(--text-color); border-radius: 9px; padding: 7px 12px;
-    font-family: inherit; font-size: 12px; cursor: pointer;
-  }
-  .ad-mini.danger { border-color: rgba(220,38,38,.5); color: #fca5a5; }
-  .ad-mini:active { transform: scale(.97); }
+  body { padding-bottom: 30px; }
+  .ad-wrap { max-width: 660px; margin: 0 auto; padding: 14px; }
 
-  /* ---------- شاشة الدخول ---------- */
-  .ad-gate {
-    max-width: 360px; margin: 6vh auto 0 auto; padding: 22px 18px;
-    background: var(--card-bg); border: 1px solid rgba(255,71,87,.35);
-    border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.7); text-align: center;
-  }
-  .ad-gate .ad-logo { font-size: 40px; margin-bottom: 6px; }
+  .ad-top { padding: 11px 13px; margin-bottom: 12px; background: var(--header-bg);
+    border: 1px solid var(--border-color); border-radius: 14px; }
+  .ad-top-row { display: flex; align-items: center; gap: 8px; }
+  .ad-top h1 { margin: 0; font-size: 15px; color: var(--accent-color); flex: 1; }
+  .ad-who { display: inline-block; margin-top: 8px; font-size: 11px; color: #22d3ee; direction: ltr;
+    text-align: left; background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.3);
+    border-radius: 20px; padding: 3px 10px; word-break: break-all; }
+  .ad-icons { display: flex; gap: 6px; margin-top: 9px; flex-wrap: wrap; }
+  .ad-mini { background: rgba(255,255,255,.07); border: 1px solid var(--border-color); color: var(--text-color);
+    border-radius: 9px; padding: 7px 11px; font-family: inherit; font-size: 12px; cursor: pointer; }
+  .ad-mini.danger { border-color: rgba(220,38,38,.5); color: #fca5a5; }
+  .ad-mini.on { background: var(--btn-primary); border-color: var(--btn-primary); color: #fff; }
+  .ad-mini:active { transform: scale(.97); }
+  .ad-badge { display: inline-block; min-width: 17px; padding: 0 5px; margin-right: 4px; border-radius: 9px;
+    background: var(--accent-color); color: #fff; font-size: 10px; line-height: 17px; text-align: center; }
+  .ad-badge.gray { background: #4b5563; }
+
+  .ad-gate { max-width: 360px; margin: 6vh auto 0 auto; padding: 22px 18px; background: var(--card-bg);
+    border: 1px solid rgba(255,71,87,.35); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.7); text-align: center; }
+  .ad-gate .ad-logo { font-size: 38px; margin-bottom: 6px; }
   .ad-gate h2 { margin: 0 0 4px 0; font-size: 17px; color: var(--accent-color); }
   .ad-gate p.ad-sub { margin: 0 0 16px 0; font-size: 12px; color: var(--text-muted); line-height: 1.7; }
   .ad-gate .field { text-align: right; }
   .ad-gate .btn-primary { width: 100%; margin-top: 4px; padding: 12px; font-size: 14px; }
   .ad-note { margin-top: 12px; font-size: 11px; color: var(--text-muted); line-height: 1.8; }
+  .pw-wrap { position: relative; }
+  .pw-eye { position: absolute; left: 6px; top: 6px; background: none; border: 0; color: #9ca3af;
+    font-size: 15px; cursor: pointer; padding: 4px 6px; }
 
-  /* ---------- قائمة الأعمال ---------- */
-  .ad-tools { display: flex; gap: 8px; margin-bottom: 12px; }
+  .ad-tools { display: flex; gap: 8px; margin-bottom: 9px; }
   .ad-tools .field { margin: 0; }
-  .ad-add { white-space: nowrap; }
-  .ad-row {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--card-bg); border: 1px solid var(--border-color);
-    border-radius: 14px; padding: 10px; margin-bottom: 10px;
-  }
-  .ad-thumb {
-    width: 54px; height: 54px; flex: 0 0 54px; border-radius: 10px;
-    object-fit: cover; background: rgba(0,0,0,.35);
-    display: flex; align-items: center; justify-content: center; font-size: 22px;
-  }
-  .ad-row-main { flex: 1; min-width: 0; }
-  .ad-row-name { font-size: 14px; font-weight: 700; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ad-row-meta { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; font-size: 11px; color: var(--text-muted); }
-  .ad-row-actions { display: flex; flex-direction: column; gap: 6px; }
-  .ad-empty { text-align: center; color: var(--text-muted); font-size: 13px; padding: 40px 10px; line-height: 2; }
+  .ad-tools .btn-primary { white-space: nowrap; padding: 10px 14px; }
+  .ad-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px; }
+  .ad-chips::-webkit-scrollbar { display: none; }
+  .chip { white-space: nowrap; background: rgba(255,255,255,.06); border: 1px solid var(--border-color);
+    color: var(--text-muted); border-radius: 20px; padding: 6px 12px; font-family: inherit; font-size: 12px; cursor: pointer; }
+  .chip.on { background: var(--accent-color); border-color: var(--accent-color); color: #fff; font-weight: 700; }
+  .ad-sortrow { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+  .ad-sortrow .field { margin: 0; font-size: 12px; padding: 8px; }
+  .ad-count { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
 
-  /* ---------- المحرر ---------- */
-  .ad-card {
-    background: var(--card-bg); border: 1px solid var(--border-color);
-    border-radius: 16px; padding: 14px; margin-bottom: 12px;
-  }
-  .ad-card h3 { margin: 0 0 12px 0; font-size: 14px; color: var(--accent-color); }
-  .ad-cover-box { display: flex; gap: 10px; align-items: flex-start; }
+  .ad-row { display: flex; align-items: center; gap: 9px; background: var(--card-bg);
+    border: 1px solid var(--border-color); border-radius: 14px; padding: 9px; margin-bottom: 9px; }
+  .ad-row.sel { border-color: var(--accent-color); background: rgba(255,71,87,.08); }
+  .ad-check { width: 20px; height: 20px; flex: 0 0 20px; accent-color: var(--accent-color); }
+  .ad-thumb { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 10px; object-fit: cover;
+    background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .ad-row-main { flex: 1; min-width: 0; cursor: pointer; }
+  .ad-row-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap; }
+  .ad-row-name input { width: 100%; background: #1f2937; border: 1px solid var(--btn-primary); color: #fff;
+    border-radius: 7px; padding: 4px 6px; font-family: inherit; font-size: 13px; }
+  .ad-row-meta { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; font-size: 11px; color: var(--text-muted); }
+  .ad-row-act { display: flex; flex-direction: column; gap: 5px; flex: 0 0 auto; }
+  .ad-empty { text-align: center; color: var(--text-muted); font-size: 13px; padding: 36px 10px; line-height: 2; }
+  .b-draft { background: #7c3aed; color: #fff; border-radius: 6px; padding: 1px 6px; font-size: 10px; }
+  .b-sched { background: #0e7490; color: #fff; border-radius: 6px; padding: 1px 6px; font-size: 10px; }
+
+  .ad-bulk { position: fixed; bottom: 0; right: 0; left: 0; z-index: 900;
+    background: #111827; border-top: 1px solid var(--accent-color); padding: 9px 10px;
+    display: none; gap: 6px; align-items: center; flex-wrap: wrap; box-shadow: 0 -6px 20px rgba(0,0,0,.6); }
+  .ad-bulk.show { display: flex; }
+  .ad-bulk .cnt { font-size: 12px; color: var(--accent-color); font-weight: 700; }
+
+  .ad-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px;
+    padding: 13px; margin-bottom: 11px; }
+  .ad-card h3 { margin: 0 0 11px 0; font-size: 14px; color: var(--accent-color); display: flex;
+    align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ad-cover-box { display: flex; gap: 9px; align-items: flex-start; }
   .ad-cover-box .field { flex: 1; }
-  #edCoverPrev { width: 62px; height: 62px; border-radius: 10px; object-fit: cover; background: rgba(0,0,0,.35); flex: 0 0 62px; }
-  .ad-hint { font-size: 11px; color: var(--text-muted); margin: -4px 0 10px 0; line-height: 1.7; }
+  #edCoverPrev { width: 58px; height: 58px; border-radius: 10px; object-fit: cover;
+    background: rgba(0,0,0,.35); flex: 0 0 58px; }
+  .ad-hint { font-size: 11px; color: var(--text-muted); margin: -3px 0 9px 0; line-height: 1.7; }
+  .ad-line { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
+  .ad-line .ad-mini { flex: 1; text-align: center; min-width: 84px; }
+  .up-row { display: flex; align-items: center; gap: 8px; margin: 6px 0 9px 0; }
+  .up-bar { flex: 1; height: 7px; background: rgba(255,255,255,.12); border-radius: 6px; overflow: hidden; }
+  .up-fill { height: 100%; width: 0; background: linear-gradient(90deg,#4f46e5,#22d3ee); transition: width .2s; }
+  .up-msg { font-size: 11px; color: var(--text-muted); }
+  .up-msg.bad { color: #f87171; }
+  .up-msg.ok { color: #4ade80; }
 
   .ad-ep { border-bottom: 1px dashed rgba(255,255,255,.08); padding-bottom: 9px; margin-bottom: 9px; }
-  .ad-ep:last-child { border-bottom: 0; }
-  .ad-ep-top { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
-  .ad-ep .field { margin: 0; font-size: 12px; padding: 8px; }
+  .ad-ep:last-child { border-bottom: 0; margin-bottom: 0; }
+  .ad-ep-top { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+  .ad-ep .field { margin: 0; font-size: 12px; padding: 7px; }
+  .ad-ep-num { width: 28px; flex: 0 0 28px; text-align: center; font-size: 11px; padding: 6px 2px;
+    background: #1f2937; border: 1px solid #374151; color: #fff; border-radius: 7px; font-family: inherit; }
   .ad-ep-top .ad-ep-title { flex: 1; }
-  .ad-ep-url { width: 100%; font-size: 11px; }
-  .ad-ep-num { width: 16px; flex: 0 0 16px; font-size: 11px; color: var(--text-muted); text-align: center; }
   .ad-ep-btns { display: flex; gap: 3px; flex: 0 0 auto; }
-  .ad-ep-btns button {
-    background: rgba(255,255,255,.07); border: 1px solid var(--border-color);
-    color: var(--text-color); border-radius: 7px; width: 26px; height: 30px;
-    font-size: 11px; cursor: pointer; padding: 0;
-  }
-  .ad-save-bar {
-    position: sticky; bottom: 0; display: flex; gap: 8px; padding: 10px 0 4px 0;
-    background: linear-gradient(to top, rgba(11,15,25,.98) 60%, rgba(11,15,25,0));
-  }
-  .ad-save-bar .btn-primary { flex: 1; padding: 13px; font-size: 14px; }
-  .ad-save-bar .ad-mini { padding: 13px 16px; }
-  .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: #161e2e; color: #fff; border: 1px solid var(--accent-color);
-    border-radius: 12px; padding: 11px 18px; font-family: "Changa", sans-serif;
-    font-size: 13px; z-index: 9999; max-width: 90vw; text-align: center; line-height: 1.7;
-  }
+  .ad-ep-btns button { background: rgba(255,255,255,.07); border: 1px solid var(--border-color);
+    color: var(--text-color); border-radius: 7px; width: 25px; height: 28px; font-size: 11px; cursor: pointer; padding: 0; }
+  .ep-warn { font-size: 10px; color: #fbbf24; margin: 3px 0 0 0; }
+  .ad-save-bar { position: sticky; bottom: 0; display: flex; gap: 7px; padding: 9px 0 4px 0;
+    flex-wrap: wrap; background: linear-gradient(to top, rgba(11,15,25,.98) 60%, rgba(11,15,25,0)); }
+  .ad-save-bar .btn-primary { flex: 1 1 100%; padding: 13px; font-size: 15px; }
+  .ad-save-bar .ad-mini { flex: 1 1 0; padding: 11px 6px; text-align: center; }
+
+  .sheet-mask { position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 950; display: none; }
+  .sheet-mask.show { display: block; }
+  .sheet { position: fixed; right: 0; left: 0; bottom: 0; z-index: 960; max-height: 86vh; overflow-y: auto;
+    background: #131a29; border-top: 1px solid var(--accent-color); border-radius: 18px 18px 0 0;
+    padding: 14px; display: none; }
+  .sheet.show { display: block; }
+  .sheet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+  .sheet-head h3 { margin: 0; font-size: 14px; color: var(--accent-color); flex: 1; }
+  .sheet-x { background: rgba(255,255,255,.08); border: 1px solid var(--border-color); color: #fff;
+    border-radius: 50%; width: 28px; height: 28px; font-size: 13px; cursor: pointer; }
+  .sheet-list { max-height: 58vh; overflow-y: auto; }
+
+  .log-row { display: flex; gap: 7px; align-items: flex-start; padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,.06); font-size: 12px; }
+  .log-tag { font-size: 10px; border-radius: 6px; padding: 1px 6px; flex: 0 0 auto; }
+  .log-add { background: #166534; color: #dcfce7; }
+  .log-edit { background: #1e3a8a; color: #dbeafe; }
+  .log-del { background: #7f1d1d; color: #fee2e2; }
+  .log-other { background: #374151; color: #e5e7eb; }
+  .log-time { font-size: 10px; color: var(--text-muted); flex: 0 0 auto; direction: ltr; }
+  .chk-row { display: flex; gap: 7px; align-items: center; padding: 7px 0; font-size: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.06); }
+  .chk-row .lvl { flex: 0 0 auto; font-size: 12px; }
+  .chk-row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .st-cell { background: rgba(255,255,255,.05); border: 1px solid var(--border-color);
+    border-radius: 11px; padding: 10px; text-align: center; }
+  .st-cell b { display: block; font-size: 18px; color: #22d3ee; }
+  .st-cell span { font-size: 11px; color: var(--text-muted); }
+  .pick-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.06); cursor: pointer; }
+  .pick-row img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
+  .pick-row .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .diff-add { color: #4ade80; } .diff-del { color: #f87171; } .diff-chg { color: #fbbf24; }
+
+  .toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: #161e2e;
+    color: #fff; border: 1px solid var(--accent-color); border-radius: 12px; padding: 10px 16px;
+    font-family: "Changa", sans-serif; font-size: 13px; z-index: 9999; max-width: 92vw;
+    text-align: center; line-height: 1.7; display: flex; gap: 8px; align-items: center; }
   .toast.bad { border-color: #dc2626; }
+  .toast button { background: var(--btn-primary); border: 0; color: #fff; border-radius: 8px;
+    padding: 5px 10px; font-family: inherit; font-size: 12px; cursor: pointer; }
+  .low .ad-thumb, .low #edCoverPrev { display: none !important; }
 </style>
 </head>
 <body>
 
 <div class="ad-wrap">
 
-  <!-- ============ شاشة الدخول ============ -->
   <div id="adLoading" class="ad-gate">
     <div class="ad-logo">⏳</div>
-    <p class="ad-sub" style="margin:0">جاري التحقق من الحساب…</p>
+    <p class="ad-sub" style="margin:0 0 10px 0">جاري التحقق من الحساب…</p>
+    <button class="ad-mini" id="adForceGate" type="button">الدخول من هنا</button>
   </div>
 
   <div id="adGate" class="ad-gate hidden">
@@ -121,14 +173,16 @@
     <p class="ad-sub">الدخول للأدمن بس — اسم المستخدم وكلمة السر</p>
     <form id="adLoginForm" autocomplete="off">
       <input id="adUser" class="field" type="text" placeholder="اسم المستخدم" autocapitalize="none" autocomplete="username" spellcheck="false">
-      <input id="adPass" class="field" type="password" placeholder="كلمة السر" autocomplete="current-password">
+      <div class="pw-wrap">
+        <input id="adPass" class="field" type="password" placeholder="كلمة السر" autocomplete="current-password">
+        <button class="pw-eye" id="adEye" type="button" aria-label="إظهار كلمة السر">👁</button>
+      </div>
       <div class="form-err" id="adErr"></div>
       <button class="btn-primary" id="adLoginBtn" type="submit">دخول</button>
     </form>
     <div class="ad-note" id="adGateNote">مفيش تسجيل حساب جديد من هنا — الحساب بيتعمل من Firebase Console</div>
   </div>
 
-  <!-- ============ لوحة الإدارة ============ -->
   <div id="adPanel" class="hidden">
 
     <div class="ad-top">
@@ -137,21 +191,50 @@
         <button class="ad-mini" id="adLogout" type="button">خروج</button>
       </div>
       <span class="ad-who" id="adWho"></span>
+      <div class="ad-icons">
+        <button class="ad-mini" id="adRefresh" type="button">⟳ تحديث <span id="badgeQueue" class="ad-badge hidden">0</span></button>
+        <button class="ad-mini" id="adLogBtn" type="button">🕘 السجل <span id="badgeLog" class="ad-badge gray hidden"></span></button>
+        <button class="ad-mini" id="adBackupsBtn" type="button">🗂 نسخ</button>
+        <button class="ad-mini" id="adChecksBtn" type="button">✅ فحص</button>
+        <button class="ad-mini" id="adStatsBtn" type="button">📊 إحصائيات</button>
+        <button class="ad-mini" id="adMoreBtn" type="button">⚙ إعدادات</button>
+      </div>
     </div>
 
-    <!-- قائمة الأعمال -->
     <div id="adList">
       <div class="ad-tools">
-        <input id="adSearch" class="field" type="search" placeholder="دوّر على عمل بالاسم…" autocomplete="off">
-        <button class="btn-primary ad-add" id="adAdd" type="button">＋ عمل جديد</button>
+        <input id="adSearch" class="field" type="search" placeholder="دوّر بالاسم أو باسم حلقة…" autocomplete="off">
+        <button class="btn-primary" id="adAdd" type="button">＋ جديد</button>
       </div>
+
+      <div class="ad-chips" id="adChips">
+        <button class="chip on" data-mode="all" type="button">الكل</button>
+        <button class="chip" data-mode="noeps" type="button">من غير حلقات</button>
+        <button class="chip" data-mode="nocover" type="button">من غير غلاف</button>
+        <button class="chip" data-mode="needs" type="button">محتاجة شغل</button>
+        <button class="chip" data-mode="drafts" type="button">مسودات <span id="chipDrafts" class="ad-badge hidden">0</span></button>
+        <button class="chip" data-mode="sched" type="button">مجدولة</button>
+      </div>
+
+      <div class="ad-sortrow">
+        <select id="adSort" class="field">
+          <option value="new">الأحدث</option>
+          <option value="name">بالاسم</option>
+          <option value="eps">الأكثر حلقات</option>
+          <option value="views">الأكثر مشاهدة</option>
+          <option value="edit">آخر تعديل</option>
+        </select>
+        <button class="ad-mini" id="adSelectMode" type="button">تحديد</button>
+        <span class="ad-count" id="adCount"></span>
+      </div>
+
       <div id="adRows"></div>
     </div>
 
-    <!-- محرر العمل -->
     <div id="adEditor" class="hidden">
+
       <div class="ad-card">
-        <h3 id="edHead">عمل جديد</h3>
+        <h3 id="edHead">عمل جديد <span id="edState"></span></h3>
 
         <label class="field-label" for="edTitle">اسم العمل</label>
         <input id="edTitle" class="field" type="text" placeholder="مثال: One Piece">
@@ -172,28 +255,63 @@
 
         <label class="field-label" for="edDesc">الوصف</label>
         <textarea id="edDesc" class="field" rows="3" placeholder="وصف قصير للعمل"></textarea>
+        <div class="ad-hint" id="edDescHint"></div>
 
         <label class="field-label" for="edCover">الغلاف</label>
         <div class="ad-cover-box">
           <input id="edCover" class="field" type="text" placeholder="https://... أو covers/pic.jpg" dir="ltr">
-          <img id="edCoverPrev" alt="" src="" onerror="this.style.visibility='hidden'">
+          <img id="edCoverPrev" alt="" onerror="this.style.visibility='hidden'">
         </div>
-        <div class="ad-hint">رابط صورة كامل، أو مسار جوه الموقع زي covers/one-piece.jpg</div>
+        <div class="up-row" id="edCoverUp" style="display:none">
+          <div class="up-bar"><div class="up-fill" id="edCoverUpFill"></div></div>
+          <span class="up-msg" id="edCoverUpMsg"></span>
+          <button class="ad-mini" id="edCoverCancel" type="button">إلغاء</button>
+        </div>
+        <div class="ad-line">
+          <button class="ad-mini" id="edCoverPick" type="button">📷 رفع صورة</button>
+          <button class="ad-mini" id="edCoverLib" type="button">🖼 مكتبة الأغلفة</button>
+          <button class="ad-mini" id="edCoverCheck" type="button">🔍 فحص الغلاف</button>
+        </div>
+        <div class="ad-line">
+          <button class="ad-mini" id="edCoverShrink" type="button">📉 صغّر صورة</button>
+          <button class="ad-mini" id="edCoverSvg" type="button">🎨 غلاف SVG</button>
+          <button class="ad-mini" id="edCoverName" type="button">📋 اسم الملف</button>
+          <button class="ad-mini" id="edCoverHelp" type="button">❓ رفع على GitHub</button>
+        </div>
+        <div class="ad-hint" id="edCoverInfo">رابط صورة كامل، أو مسار جوه الموقع زي covers/one-piece.jpg</div>
+        <input type="file" id="edCoverFile" accept="image/*" class="hidden">
+        <input type="file" id="edShrinkFile" accept="image/*" class="hidden">
+
+        <label class="field-label" for="edAlt">نص بديل للغلاف (اختياري)</label>
+        <input id="edAlt" class="field" type="text" placeholder="وصف قصير للصورة">
 
         <label class="field-label" for="edTags">الوسوم</label>
-        <input id="edTags" class="field" type="text" placeholder="أكشن، مغامرة، شونين">
-        <div class="ad-hint">افصل بينهم بفاصلة</div>
+        <input id="edTags" class="field" type="text" placeholder="أكشن، مغامرة">
+        <div class="ad-hint" id="edTagsHint">افصل بينهم بفاصلة</div>
       </div>
 
       <div class="ad-card">
         <h3>الحلقات <span id="edEpCount" class="pill"></span></h3>
+        <div class="ad-line">
+          <button class="ad-mini" id="edEpBatch" type="button">📥 لصق دفعة</button>
+          <button class="ad-mini" id="edEpNumber" type="button">🔢 ترقيم</button>
+          <button class="ad-mini" id="edEpReverse" type="button">⇅ عكس</button>
+        </div>
+        <div class="ad-line">
+          <button class="ad-mini" id="edEpCopyFrom" type="button">📄 نسخ من عمل</button>
+          <button class="ad-mini" id="edEpExport" type="button">⬇ CSV</button>
+          <button class="ad-mini danger" id="edEpClear" type="button">🗑 كل الحلقات</button>
+        </div>
         <div id="edEps"></div>
         <button class="ad-mini" id="edAddEp" type="button">＋ إضافة حلقة</button>
-        <div class="ad-hint" style="margin-top:10px">الترتيب من فوق لتحت هو ترتيب الحلقات على الموقع — استخدم ▲ ▼ لتغييره.</div>
+        <div class="ad-hint" style="margin-top:9px">الترتيب من فوق لتحت هو اللي هيظهر على الموقع — ▲ ▼ لتغييره.</div>
+        <input type="file" id="edEpFile" accept="video/*,image/*" class="hidden">
       </div>
 
       <div class="ad-save-bar">
         <button class="btn-primary" id="edSave" type="button">💾 حفظ</button>
+        <button class="ad-mini" id="edSaveNext" type="button">حفظ وكمّل</button>
+        <button class="ad-mini" id="edDraft" type="button">مسودة</button>
         <button class="ad-mini" id="edBack" type="button">رجوع</button>
       </div>
     </div>
@@ -201,23 +319,43 @@
   </div>
 </div>
 
+<div class="ad-bulk" id="adBulk">
+  <span class="cnt" id="bulkCnt">0</span>
+  <button class="ad-mini" id="bulkType" type="button">النوع</button>
+  <button class="ad-mini" id="bulkStatus" type="button">الحالة</button>
+  <button class="ad-mini" id="bulkTag" type="button">وسم</button>
+  <button class="ad-mini" id="bulkEps" type="button">حذف حلقات</button>
+  <button class="ad-mini" id="bulkPub" type="button">🚀 انشر</button>
+  <button class="ad-mini danger" id="bulkDel" type="button">حذف</button>
+  <button class="ad-mini" id="bulkClear" type="button">إلغاء</button>
+</div>
+
+<div class="sheet-mask" id="sheetMask"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-head">
+    <h3 id="sheetTitle"></h3>
+    <button class="sheet-x" id="sheetX" type="button">✖</button>
+  </div>
+  <div id="sheetBody"></div>
+</div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 /* ==========================================================
    admin.html — لوحة إدارة مكتبة الأنمي العربية
-   تعديل/إضافة/حذف الأعمال والحلقات في Firebase Realtime DB
+   تعديل/إضافة/حذف الأعمال والحلقات + رفع مباشر من الموبايل
    ========================================================== */
 
 /* ⬇️⬇️⬇️  عدّل من هنا بس  ⬇️⬇️⬇️ */
-var ADMIN_USERNAME = "Exodia";                   /* اسم المستخدم بتاع الأدمن */
-var ADMIN_EMAIL_DOMAIN = "anime-exodia.local";   /* سيبها زي ما هي */
+var ADMIN_USERNAME = "Exodia";                 /* اسم المستخدم بتاع الأدمن */
+var ADMIN_EMAIL_DOMAIN = "anime-exodia.local"; /* سيبها زي ما هي */
+var CLOUD_NAME = "PUT_YOUR_CLOUD_NAME";        /* اسم الكلاود في Cloudinary */
+var UPLOAD_PRESET = "PUT_YOUR_PRESET";         /* اسم الـ unsigned preset */
+var COVER_MAX_KB = 400;                        /* أقصى حجم مقترح للغلاف */
 /* ⬆️⬆️⬆️  عدّل من هنا بس  ⬆️⬆️⬆️ */
 
-/* الإيميل اللي بيتحول من اسم المستخدم — نفس السطر اللي في firebase-rules.json */
 var ADMIN_EMAIL = (ADMIN_USERNAME + "@" + ADMIN_EMAIL_DOMAIN).toLowerCase();
 
-/* نفس إعدادات Firebase اللي في app.js */
 var FB_CONFIG = {
   apiKey: "AIzaSyCH7q9d_cVmB9UTChOvpWIPmqB4lyfL-WU",
   projectId: "exodia-anime-3a6c3",
@@ -227,31 +365,72 @@ var FB_CONFIG = {
 (function () {
   "use strict";
 
-  /* ---------- أدوات صغيرة ---------- */
-  function $(sel, root) { return (root || document).querySelector(sel); }
-  function esc(str) {
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  /* ================= أدوات ================= */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
-  function toast(msg, bad) {
+  function num(v) { var n = Number(v); return isNaN(n) ? 0 : n; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtDate(ts) {
+    if (!num(ts)) return "—";
+    var d = new Date(num(ts));
+    return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+  }
+  function fmtDay(ts) {
+    var d = new Date(num(ts) || Date.now());
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function sizeText(b) {
+    b = num(b);
+    if (!b) return "0";
+    if (b < 1024) return b + " بايت";
+    if (b < 1048576) return (b / 1024).toFixed(0) + " كيلو";
+    return (b / 1048576).toFixed(1) + " ميجا";
+  }
+  function uid(p) { return (p || "w") + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function epWord(n) {
+    n = num(n);
+    if (!n) return "مفيش حلقات";
+    if (n === 1) return "حلقة واحدة";
+    if (n === 2) return "حلقتين";
+    if (n <= 10) return n + " حلقات";
+    return n + " حلقة";
+  }
+  function normName(s) { return String(s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  function clip(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+
+  var LS = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  function toast(msg, bad, actLabel, actFn) {
+    $$(".toast").forEach(function (t) { t.remove(); });
     var el = document.createElement("div");
     el.className = "toast" + (bad ? " bad" : "");
-    el.textContent = msg;
+    var sp = document.createElement("span");
+    sp.textContent = msg;
+    el.appendChild(sp);
+    if (actLabel) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = actLabel;
+      b.onclick = function () { el.remove(); if (actFn) actFn(); };
+      el.appendChild(b);
+    }
     document.body.appendChild(el);
-    setTimeout(function () { el.remove(); }, 3200);
+    setTimeout(function () { el.remove(); }, actLabel ? 10000 : 3200);
   }
 
-  /* ---------- Firebase ---------- */
+  /* ================= Firebase ================= */
   var auth = null;
 
-  function fbReady() {
-    return !!(window.firebase && window.firebase.initializeApp);
-  }
-
-  function dbUrl(path) {
-    return String(FB_CONFIG.databaseURL || "").replace(/\/$/, "") + "/" + path + ".json";
-  }
+  function fbReady() { return !!(window.firebase && window.firebase.initializeApp); }
+  function dbUrl(path) { return String(FB_CONFIG.databaseURL || "").replace(/\/$/, "") + "/" + path + ".json"; }
 
   function tokenUrl(path) {
     if (!auth || !auth.currentUser) return Promise.reject(new Error("signed-out"));
@@ -261,16 +440,24 @@ var FB_CONFIG = {
   }
 
   function dbGet(path) {
-    return fetch(dbUrl(path))
-      .then(function (res) { return res.ok ? res.json() : null; })
-      .catch(function () { return null; });
+    return fetch(dbUrl(path)).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
 
   function dbWrite(path, method, value) {
     return tokenUrl(path).then(function (url) {
       var opt = { method: method, headers: { "Content-Type": "application/json" } };
       if (value !== undefined) opt.body = JSON.stringify(value);
-      return fetch(url, opt);
+      return fetch(url, opt).catch(function () { throw new Error("net"); });
+    }).then(function (res) {
+      if (!res.ok) throw new Error("write-" + res.status);
+      return true;
+    });
+  }
+
+  function dbPush(path, value) {
+    return tokenUrl(path).then(function (url) {
+      return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(value) })
+        .catch(function () { throw new Error("net"); });
     }).then(function (res) {
       if (!res.ok) throw new Error("write-" + res.status);
       return true;
@@ -279,27 +466,1799 @@ var FB_CONFIG = {
 
   function writeErr(e) {
     var s = String((e && e.message) || "");
-    if (s.indexOf("write-401") > -1 || s.indexOf("write-403") > -1) {
-      return "القواعد رفضت الكتابة — اتأكد إنك عملت Publish لـ firebase-rules.json، وإن الإيميل جوه السطر هو " + ADMIN_EMAIL;
-    }
+    if (s === "net") return "النت قطع — التعديل اتحفظ على الجهاز وهيترفع لوحده لما النت يرجع.";
     if (s === "signed-out") return "لازم تسجل دخول تاني.";
-    return "مش عارف يحفظ دلوقتي — اتأكد من النت وجرّب تاني.";
+    if (s.indexOf("write-401") > -1 || s.indexOf("write-403") > -1) {
+      return "القواعد رفضت الكتابة — اتأكد إنك عملت Publish لـ firebase-rules.json وإن الإيميل جواه هو " + ADMIN_EMAIL;
+    }
+    return "مش عارف يحفظ دلوقتي — جرّب تاني.";
   }
 
-  function loginErr(ex) {
-    var c = (ex && ex.code) || "";
-    if (c === "auth/invalid-email") return "اسم المستخدم مش صح.";
-    if (c === "auth/user-not-found" || c === "auth/wrong-password" ||
-        c === "auth/invalid-credential" || c === "auth/invalid-login-credentials") return "اسم المستخدم أو كلمة السر غلط.";
-    if (c === "auth/too-many-requests") return "محاولات كتير — استنى شوية وجرّب تاني.";
-    if (c === "auth/network-request-failed") return "النت مش شغال — جرّب تاني.";
-    if (c === "auth/operation-not-allowed") return "فعّل Email/Password من Firebase Console ← Authentication ← Sign-in method.";
-    if (c === "auth/user-disabled") return "الحساب ده متوقف.";
-    if (c === "auth/configuration-not-found" || c === "auth/invalid-api-key") return "إعدادات المشروع غلط — راجع FB_CONFIG فوق.";
-    return "حصل خطأ: " + (c || (ex && ex.message) || "جرّب تاني");
+  /* طابور أوفلاين */
+  function qAdd(op) {
+    var q = LS.get("ad_queue", []);
+    q.push(op);
+    LS.set("ad_queue", q);
+    renderQueueBadge();
+  }
+  function qFlush() {
+    var q = LS.get("ad_queue", []);
+    if (!q.length) return Promise.resolve(0);
+    var ok = 0, rest = [];
+    return q.reduce(function (p, op) {
+      return p.then(function () {
+        return dbWrite(op.path, op.method, op.value).then(function () { ok++; })
+          .catch(function () { rest.push(op); });
+      });
+    }, Promise.resolve()).then(function () {
+      LS.set("ad_queue", rest);
+      renderQueueBadge();
+      if (ok) toast("تم رفع " + ok + " تعديل كان مستني النت");
+      return ok;
+    });
+  }
+  function renderQueueBadge() {
+    var n = LS.get("ad_queue", []).length;
+    var el = $("#badgeQueue");
+    if (!el) return;
+    el.textContent = n;
+    el.classList.toggle("hidden", !n);
+  }
+  function safeWrite(path, method, value) {
+    return dbWrite(path, method, value).catch(function (e) {
+      var s = String((e && e.message) || "");
+      if (s === "net" || /^write-5/.test(s)) { qAdd({ path: path, method: method, value: value }); return "queued"; }
+      throw e;
+    });
   }
 
-  /* ---------- عرض/إخفاء الشاشات ---------- */
+  /* ================= سجل التغييرات ================= */
+  function addLog(act, id, name, note) {
+    var entry = { ts: Date.now(), act: act, id: id || "", name: name || "", note: note || "" };
+    var local = LS.get("ad_local_log", []);
+    local.unshift(entry);
+    LS.set("ad_local_log", local.slice(0, 100));
+    if (S.log) S.log[uid("l")] = entry;
+    dbPush("meta/log", entry).catch(function () {});
+  }
+
+  function lastEditOf(id) {
+    var m = S.lastEdit || {};
+    return num(m[id]) || 0;
+  }
+  function markEdit(id) {
+    var m = LS.get("ad_lastedit", {});
+    m[id] = Date.now();
+    LS.set("ad_lastedit", m);
+    S.lastEdit = m;
+  }
+
+  /* ================= الحالة ================= */
+  var S = {
+    titles: {}, views: {}, drafts: {}, log: null, backups: null,
+    sel: {}, selectMode: false,
+    mode: "all", q: "", sort: "new",
+    editing: null, eps: [], dirty: false,
+    low: LS.get("ad_low", false),
+    coverXhr: null, epXhr: null, epTarget: -1,
+    lastEdit: LS.get("ad_lastedit", {}),
+    lastLoad: 0, loadedOnce: false
+  };
+
+  var TYPES = ["الأنمي", "المسلسلات", "الأفلام", "المانجا والمانهو"];
+  var STATUSES = ["مستمرة", "مكتملة"];
+
+  function dataOf(id) { return (S.mode === "drafts" || S.mode === "sched") ? (S.drafts[id] || {}) : (S.titles[id] || {}); }
+  function isDraftId(id) { return !!S.drafts[id]; }
+
+  /* الحلقات: ترتيب حسب ts زي الموقع */
+  function epList(t) {
+    var raw = t && t.episodes;
+    if (!raw) return [];
+    var list = Array.isArray(raw)
+      ? raw.map(function (ep) { var o = { key: null }; for (var k in ep) o[k] = ep[k]; return o; })
+      : Object.keys(raw).map(function (k) {
+          var ep = raw[k] || {};
+          return { key: k, title: ep.title || "", url: ep.url || "", num: ep.num || "", ts: num(ep.ts) };
+        });
+    return list.filter(function (e) { return e && (e.title || e.url); })
+      .sort(function (a, b) { return num(a.ts) - num(b.ts); });
+  }
+
+  function tagsText(tags) {
+    if (!tags) return "";
+    if (Array.isArray(tags)) return tags.filter(Boolean).join("، ");
+    if (typeof tags === "string") return tags;
+    return Object.keys(tags).map(function (k) { return tags[k]; }).filter(Boolean).join("، ");
+  }
+  function tagsFromText(txt) {
+    var out = {};
+    String(txt || "").split(/[,،]/).forEach(function (p) {
+      p = p.trim();
+      if (p) out["t" + (Object.keys(out).length + 1)] = p;
+    });
+    return out;
+  }
+
+  /* ================= التحميل ================= */
+  function loadAll(silent) {
+    var p = Promise.all([
+      dbGet("titles"), dbGet("views"), dbGet("drafts"), dbGet("meta/log"), dbGet("backups")
+    ]).then(function (r) {
+      S.titles = r[0] || {};
+      S.views = r[1] || {};
+      S.drafts = r[2] || {};
+      S.log = r[3] || {};
+      S.backups = r[4] || {};
+      S.lastLoad = Date.now();
+      S.loadedOnce = true;
+      LS.set("ad_cache", { titles: S.titles, views: S.views, drafts: S.drafts, ts: S.lastLoad });
+      publishScheduled(true);
+      renderAll();
+      if (!silent) toast("اتحدثت البيانات");
+    }).catch(function () {
+      toast("مش قادر أقرا البيانات — اتأكد من النت", true);
+    });
+    return p;
+  }
+
+  function publishScheduled(quiet) {
+    var now = Date.now(), ready = [];
+    Object.keys(S.drafts).forEach(function (id) {
+      var d = S.drafts[id];
+      if (num(d.publishAt) && num(d.publishAt) <= now) ready.push(id);
+    });
+    if (!ready.length) return;
+    var done = 0;
+    ready.forEach(function (id) {
+      var obj = cleanTitle(S.drafts[id]);
+      safeWrite("titles/" + id, "PUT", obj).then(function () {
+        return safeWrite("drafts/" + id, "DELETE");
+      }).then(function () {
+        delete S.drafts[id];
+        S.titles[id] = obj;
+        markEdit(id);
+        addLog("add", id, obj.title, "نشر مجدول");
+        done++;
+        renderAll();
+      }).catch(function () {});
+    });
+    if (!quiet) toast("اتنشر " + ready.length + " عمل مجدول");
+  }
+
+  function cleanTitle(t) {
+    var o = {};
+    Object.keys(t || {}).forEach(function (k) {
+      if (k === "publishAt" || k === "_draft" || k === "updated") return;
+      o[k] = t[k];
+    });
+    if (!num(o.ts)) o.ts = Date.now();
+    return o;
+  }
+
+  /* ================= الفحص السريع ================= */
+  function issuesOf(id) {
+    var t = dataOf(id), out = [];
+    if (!String(t.title || "").trim()) out.push("من غير اسم");
+    if (!String(t.cover || "").trim()) out.push("من غير غلاف");
+    if (!String(t.desc || "").trim()) out.push("من غير وصف");
+    if (TYPES.indexOf(String(t.type || "")) < 0) out.push("نوع مش معروف");
+    if (!epList(t).length) out.push("من غير حلقات");
+    return out;
+  }
+
+  /* ================= القايمة ================= */
+  function visibleIds() {
+    var out = [];
+    if (S.mode === "drafts" || S.mode === "sched") {
+      out = Object.keys(S.drafts);
+      if (S.mode === "sched") out = out.filter(function (id) { return num(S.drafts[id].publishAt) > Date.now(); });
+    } else {
+      out = Object.keys(S.titles);
+    }
+
+    var q = String(S.q || "").trim().toLowerCase();
+    if (q) {
+      out = out.filter(function (id) {
+        var t = dataOf(id);
+        if (String(t.title || "").toLowerCase().indexOf(q) > -1) return true;
+        return epList(t).some(function (e) { return String(e.title || "").toLowerCase().indexOf(q) > -1; });
+      });
+    }
+    if (S.mode === "noeps") out = out.filter(function (id) { return !epList(dataOf(id)).length; });
+    if (S.mode === "nocover") out = out.filter(function (id) { return !String(dataOf(id).cover || "").trim(); });
+    if (S.mode === "needs") out = out.filter(function (id) { return issuesOf(id).length > 0; });
+
+    out.sort(function (a, b) {
+      var ta = dataOf(a), tb = dataOf(b);
+      if (S.sort === "name") return String(ta.title || "").localeCompare(String(tb.title || ""), "ar");
+      if (S.sort === "eps") return epList(tb).length - epList(ta).length;
+      if (S.sort === "views") return num(S.views[b]) - num(S.views[a]);
+      if (S.sort === "edit") return lastEditOf(b) - lastEditOf(a);
+      return num(tb.ts) - num(ta.ts);
+    });
+    return out;
+  }
+
+  function rowHtml(id) {
+    var t = dataOf(id);
+    var cover = String(t.cover || "").trim();
+    var thumb = (cover && !S.low)
+      ? '<img class="ad-thumb" src="' + esc(cover) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
+      : '<div class="ad-thumb">📚</div>';
+    var n = epList(t).length;
+    var meta = '<span class="pill">' + esc(t.type || "—") + "</span>" +
+      '<span class="pill">' + esc(t.status || "—") + "</span>" +
+      "<span>" + epWord(n) + "</span>";
+    var le = lastEditOf(id);
+    if (le) meta += "<span>· " + fmtDate(le) + "</span>";
+    if (S.drafts[id]) meta += '<span class="b-draft">مسودة</span>';
+    if (num(t.publishAt) > Date.now()) meta += '<span class="b-sched">' + fmtDate(t.publishAt) + "</span>";
+    if (S.views[id]) meta += "<span>· 👁 " + num(S.views[id]) + "</span>";
+
+    var chk = S.selectMode
+      ? '<input class="ad-check" type="checkbox" data-check="' + esc(id) + '"' + (S.sel[id] ? " checked" : "") + ">"
+      : "";
+
+    return '<div class="ad-row' + (S.sel[id] ? " sel" : "") + '" data-id="' + esc(id) + '">' +
+      chk + thumb +
+      '<div class="ad-row-main" data-open="' + esc(id) + '">' +
+        '<div class="ad-row-name">' + esc(t.title || "بدون اسم") + "</div>" +
+        '<div class="ad-row-meta">' + meta + "</div>" +
+      "</div>" +
+      '<div class="ad-row-act">' +
+        '<button class="ad-mini" data-more="' + esc(id) + '" type="button">⋮</button>' +
+      "</div>" +
+    "</div>";
+  }
+
+  function renderList() {
+    var ids = visibleIds();
+    $("#adCount").textContent = ids.length + " عمل";
+    $("#adRows").innerHTML = ids.length
+      ? ids.map(rowHtml).join("")
+      : '<div class="ad-empty">' +
+        (S.mode === "drafts" ? "مفيش مسودات." :
+         S.q ? "مفيش حاجة بالاسم دا." :
+         S.mode === "noeps" ? "كل الأعمال عندها حلقات." :
+         S.mode === "nocover" ? "كل الأعمال عندها غلاف." :
+         S.mode === "needs" ? "كل حاجة تمام." :
+         "المكتبة فاضية — اضغط «＋ جديد» وابدأ.") +
+        "</div>";
+    renderBulk();
+  }
+
+  function renderAll() {
+    renderList();
+    renderBadges();
+    renderChips();
+    renderQueueBadge();
+    if (S.editing) refreshEditorWarnings();
+  }
+
+  function renderBadges() {
+    var nd = Object.keys(S.drafts).length;
+    var el = $("#chipDrafts");
+    if (el) { el.textContent = nd; el.classList.toggle("hidden", !nd); }
+    var nb = $("#badgeLog");
+    if (nb) {
+      var n = Object.keys(S.log || {}).length;
+      nb.textContent = n;
+      nb.classList.toggle("hidden", !n);
+    }
+  }
+
+  function renderChips() {
+    $$("#adChips .chip").forEach(function (c) {
+      c.classList.toggle("on", c.getAttribute("data-mode") === S.mode);
+    });
+  }
+
+  /* ================= التحديد والعمليات الجماعية ================= */
+  function selIds() { return Object.keys(S.sel).filter(function (k) { return S.sel[k]; }); }
+  function renderBulk() {
+    var n = selIds().length;
+    $("#bulkCnt").textContent = n ? n + " محدد" : "";
+    $("#adBulk").classList.toggle("show", !!n);
+    document.body.style.paddingBottom = n ? "74px" : "30px";
+  }
+  function clearSel() { S.sel = {}; renderList(); }
+
+  function bulkSetField(field, value, label) {
+    var ids = selIds();
+    if (!ids.length) return;
+    var ops = ids.map(function (id) {
+      var t = JSON.parse(JSON.stringify(S.titles[id] || {}));
+      t[field] = value;
+      return safeWrite("titles/" + id, "PUT", t).then(function () {
+        S.titles[id] = t; markEdit(id);
+        addLog("edit", id, t.title, label);
+      });
+    });
+    Promise.all(ops).then(function () {
+      toast("اتعدل " + ids.length + " عمل");
+      clearSel(); renderList();
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  /* ================= المحرر ================= */
+  function showView(which) {
+    var isEditor = which === "editor";
+    $("#adEditor").classList.toggle("hidden", !isEditor);
+    $("#adList").classList.toggle("hidden", isEditor);
+    window.scrollTo(0, 0);
+  }
+
+  function setSelect(sel, value) {
+    var el = $(sel);
+    if (!value) value = el.options[0].value;
+    var found = Array.prototype.some.call(el.options, function (o) { return o.value === value; });
+    if (!found) {
+      var o = document.createElement("option");
+      o.value = value; o.textContent = value;
+      el.appendChild(o);
+    }
+    el.value = value;
+  }
+
+  function openEditor(id, kind) {
+    var src = (kind === "draft" || (!kind && S.drafts[id])) ? (S.drafts[id] || {}) : (S.titles[id] || {});
+    if (!id) src = {};
+    S.editing = {
+      id: id || null,
+      kind: kind || (id && S.drafts[id] ? "draft" : "title"),
+      base: JSON.parse(JSON.stringify(src))
+    };
+    S.dirty = false;
+
+    $("#edHead").innerHTML = (id ? "تعديل عمل " : "عمل جديد ") + '<span id="edState"></span>';
+    var st = $("#edState");
+    if (id && S.drafts[id]) st.innerHTML = '<span class="b-draft">مسودة</span>';
+    else if (id && S.titles[id]) st.innerHTML = '<span class="pill">منشور</span>';
+
+    $("#edTitle").value = src.title || "";
+    setSelect("#edType", src.type || TYPES[0]);
+    setSelect("#edStatus", src.status || STATUSES[0]);
+    $("#edDesc").value = src.desc || "";
+    $("#edCover").value = src.cover || "";
+    $("#edAlt").value = src.alt || "";
+    $("#edTags").value = tagsText(src.tags);
+
+    S.eps = epList(src).map(function (e) {
+      return { key: e.key, title: e.title || "", url: e.url || "", num: e.num || "" };
+    });
+
+    renderEps();
+    updateCoverPrev();
+    refreshEditorWarnings();
+    showView("editor");
+
+    if (!id) offerAutosave();
+  }
+
+  function resetEditorFields() {
+    $("#edTitle").value = "";
+    setSelect("#edType", TYPES[0]);
+    setSelect("#edStatus", STATUSES[0]);
+    $("#edDesc").value = "";
+    $("#edCover").value = "";
+    $("#edAlt").value = "";
+    $("#edTags").value = "";
+    S.eps = [];
+    renderEps();
+    updateCoverPrev();
+    refreshEditorWarnings();
+  }
+
+  /* ---------- استرجاع الحفظ التلقائي ---------- */
+  function offerAutosave() {
+    var a = LS.get("ad_autosave", null);
+    if (!a || !a.data || !a.data.title) return;
+    if (Date.now() - num(a.ts) > 6 * 3600 * 1000) { LS.del("ad_autosave"); return; }
+    toast('فيه شغل مش محفوظ من ' + fmtDate(a.ts), false, "استرجع", function () {
+      var d = a.data;
+      $("#edTitle").value = d.title || "";
+      setSelect("#edType", d.type || TYPES[0]);
+      setSelect("#edStatus", d.status || STATUSES[0]);
+      $("#edDesc").value = d.desc || "";
+      $("#edCover").value = d.cover || "";
+      $("#edAlt").value = d.alt || "";
+      $("#edTags").value = tagsText(d.tags);
+      S.eps = epList(d).map(function (e) { return { key: e.key, title: e.title, url: e.url, num: e.num || "" }; });
+      renderEps(); updateCoverPrev(); refreshEditorWarnings();
+      toast("اتسترجع الشغل");
+    });
+  }
+
+  function autosaveTick() {
+    if (!S.editing || !S.dirty) return;
+    LS.set("ad_autosave", { ts: Date.now(), data: collect() });
+  }
+
+  /* ---------- تجميع البيانات ---------- */
+  function collect() {
+    var base = (S.editing && S.editing.base) ? S.editing.base : {};
+    var o = JSON.parse(JSON.stringify(base));
+    o.title = $("#edTitle").value.trim();
+    o.type = $("#edType").value;
+    o.status = $("#edStatus").value;
+    o.desc = $("#edDesc").value.trim();
+    o.cover = $("#edCover").value.trim();
+    var alt = $("#edAlt").value.trim();
+    if (alt) o.alt = alt; else delete o.alt;
+    var tags = tagsFromText($("#edTags").value);
+    if (Object.keys(tags).length) o.tags = tags; else delete o.tags;
+    o.ts = num(o.ts) || Date.now();
+
+    var epObj = {}, n = 0;
+    S.eps.forEach(function (ep) {
+      var tt = String(ep.title || "").trim();
+      var uu = String(ep.url || "").trim();
+      var nn = String(ep.num || "").trim();
+      if (!tt && !uu) return;
+      n++;
+      var key = ep.key || ("ep" + Date.now().toString(36) + n);
+      var obj = { title: tt || ("الحلقة " + n), url: uu, ts: n };
+      if (nn) obj.num = nn;
+      epObj[key] = obj;
+    });
+    o.episodes = epObj;
+    return o;
+  }
+
+  function btnBusy(on, label) {
+    var b = $("#edSave");
+    b.disabled = !!on;
+    b.textContent = on ? "بيحفظ…" : (label || "💾 حفظ");
+  }
+
+  function saveTitle(mode) {
+    if (!S.editing) return;
+    var name = $("#edTitle").value.trim();
+    if (!name) { toast("اكتب اسم العمل الأول", true); $("#edTitle").focus(); return; }
+
+    var hadId = S.editing.id;
+    var obj = collect();
+    var id = hadId || uid("w");
+
+    if (mode !== "draft") obj = cleanTitle(obj);
+    if (mode === "draft") { obj.updated = Date.now(); obj._draft = true; }
+    if (hadId && S.titles[hadId]) pushVersion(hadId, JSON.parse(JSON.stringify(S.titles[hadId])));
+
+    var path = (mode === "draft") ? "drafts/" + id : "titles/" + id;
+    btnBusy(true);
+
+    safeWrite(path, "PUT", obj).then(function (res) {
+      markEdit(id);
+      addLog(hadId ? "edit" : "add", id, obj.title, mode === "draft" ? "مسودة" : "");
+
+      if (mode === "draft") {
+        S.drafts[id] = obj;
+      } else {
+        S.titles[id] = obj;
+        if (S.drafts[id]) {
+          delete S.drafts[id];
+          safeWrite("drafts/" + id, "DELETE").catch(function () {});
+        }
+      }
+      S.dirty = false;
+      LS.del("ad_autosave");
+
+      if (res === "queued") toast("النت واقع — التعديل محفوظ على الجهاز وهيترفع لوحده", false);
+      else toast(mode === "draft" ? "اتحفظت مسودة" : "✅ اتحفظ");
+
+      if (mode === "continue") {
+        S.editing = { id: null, kind: "title", base: {} };
+        $("#edHead").innerHTML = 'عمل جديد <span id="edState"></span>';
+        resetEditorFields();
+        showView("editor");
+        $("#edTitle").focus();
+      } else {
+        S.editing = null;
+        showView("list");
+        renderAll();
+      }
+    }).catch(function (e) {
+      toast(writeErr(e), true);
+    }).then(function () { btnBusy(false); });
+  }
+
+  function deleteTitle(id) {
+    var t = S.titles[id] || S.drafts[id] || {};
+    var isDraft = !!S.drafts[id] && !S.titles[id];
+    if (!confirm('تحذف "' + (t.title || "العمل") + '" نهائي؟')) return;
+    var copy = JSON.parse(JSON.stringify(t));
+    var path = isDraft ? "drafts/" + id : "titles/" + id;
+    safeWrite(path, "DELETE").then(function () {
+      if (isDraft) delete S.drafts[id]; else delete S.titles[id];
+      addLog("del", id, copy.title, isDraft ? "مسودة" : "");
+      renderAll();
+      toast('اتحذف "' + clip(copy.title, 18) + '"', false, "رجّع", function () {
+        safeWrite(path, "PUT", copy).then(function () {
+          if (isDraft) S.drafts[id] = copy; else S.titles[id] = copy;
+          renderAll(); toast("رجّع");
+        }).catch(function (e) { toast(writeErr(e), true); });
+      });
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  /* ================= الحلقات ================= */
+  function epWarns(i) {
+    var ep = S.eps[i] || {};
+    var u = String(ep.url || "").trim();
+    var nm = normName(ep.title);
+    var dupUrl = 0, dupName = 0;
+    S.eps.forEach(function (o) {
+      if (u && String(o.url || "").trim() === u) dupUrl++;
+      if (nm && normName(o.title) === nm) dupName++;
+    });
+    var w = [];
+    if (!u) w.push("من غير رابط");
+    else {
+      if (dupUrl > 1) w.push("رابط مكرر");
+      if (/\s/.test(u)) w.push("فيه مسافة");
+      if (!/^https?:\/\//i.test(u)) w.push("مش http/https");
+      if (/[\u0600-\u06FF]/.test(u)) w.push("حروف عربية جوه الرابط");
+    }
+    if (dupName > 1) w.push("اسم مكرر");
+    return w;
+  }
+
+  function updateEpWarn(i) {
+    var row = $('.ad-ep[data-i="' + i + '"]');
+    if (!row) return;
+    var w = epWarns(i);
+    var old = row.querySelector(".ep-warn");
+    if (!w.length) { if (old) old.remove(); return; }
+    if (!old) {
+      old = document.createElement("div");
+      old.className = "ep-warn";
+      row.appendChild(old);
+    }
+    old.textContent = "⚠ " + w.join(" · ");
+  }
+
+  function renderEps() {
+    var box = $("#edEps");
+    $("#edEpCount").textContent = epWord(S.eps.length);
+    if (!S.eps.length) {
+      box.innerHTML = '<div class="ad-empty" style="padding:16px 6px">مفيش حلقات لسه.</div>';
+      return;
+    }
+    box.innerHTML = S.eps.map(function (ep, i) {
+      var w = epWarns(i);
+      return '<div class="ad-ep" data-i="' + i + '">' +
+        '<div class="ad-ep-top">' +
+          '<input class="ad-ep-num" data-f="num" type="text" value="' + esc(ep.num || "") + '" placeholder="' + (i + 1) + '">' +
+          '<input class="field ad-ep-title" data-f="title" type="text" placeholder="اسم الحلقة" value="' + esc(ep.title || "") + '">' +
+          '<span class="ad-ep-btns">' +
+            '<button data-act="up" type="button" title="فوق">▲</button>' +
+            '<button data-act="down" type="button" title="تحت">▼</button>' +
+            '<button data-act="del" type="button" title="حذف">✖</button>' +
+          "</span>" +
+        "</div>" +
+        '<input class="field ad-ep-url" data-f="url" type="text" dir="ltr" placeholder="رابط الحلقة" value="' + esc(ep.url || "") + '">' +
+        '<div class="ad-line" style="margin:5px 0 0 0">' +
+          '<button class="ad-mini" data-act="up-file" type="button" style="flex:0 0 auto">⬆ رفع فيديو</button>' +
+          '<button class="ad-mini" data-act="open" type="button" style="flex:0 0 auto">🔗 فتح</button>' +
+          '<button class="ad-mini" data-act="copy" type="button" style="flex:0 0 auto">⧉ نسخ</button>' +
+          '<button class="ad-mini" data-act="move" type="button" style="flex:0 0 auto">⇄ نقل</button>' +
+        "</div>" +
+        '<div class="up-row" style="display:none">' +
+          '<div class="up-bar"><div class="up-fill"></div></div>' +
+          '<span class="up-msg"></span>' +
+          '<button class="ad-mini" data-act="cancel-up" type="button">إلغاء</button>' +
+        "</div>" +
+        (w.length ? '<div class="ep-warn">⚠ ' + esc(w.join(" · ")) + "</div>" : "") +
+      "</div>";
+    }).join("");
+  }
+
+  function addEpisode(data) {
+    S.eps.push({ key: null, title: (data && data.title) || "", url: (data && data.url) || "", num: (data && data.num) || "" });
+    S.dirty = true;
+  }
+
+  /* لصق دفعة: كل سطر «اسم — رابط» أو رابط لوحده */
+  function parseBatch(text) {
+    var out = [];
+    String(text || "").split(/\r?\n/).forEach(function (line) {
+      line = line.trim();
+      if (!line) return;
+      var m = line.match(/^(.*?)\s*(?:[—–|]|\s-\s|\t)\s*(https?:\/\/\S+)\s*$/);
+      if (m) out.push({ title: m[1].trim(), url: m[2].trim() });
+      else {
+        var u = line.match(/(https?:\/\/\S+)/);
+        if (u) out.push({ title: line.replace(u[1], "").replace(/[—–|\t-]+$/, "").trim(), url: u[1] });
+        else out.push({ title: line, url: "" });
+      }
+    });
+    return out;
+  }
+
+  /* ================= الغلاف ================= */
+  function updateCoverPrev() {
+    var v = $("#edCover").value.trim();
+    var img = $("#edCoverPrev");
+    if (!v || S.low) {
+      img.style.visibility = "hidden";
+      img.removeAttribute("src");
+      $("#edCoverInfo").textContent = v ? "معاينة الغلاف متوقفة (وضع النت الضعيف)." :
+        "رابط صورة كامل، أو مسار جوه الموقع زي covers/one-piece.jpg";
+      return;
+    }
+    img.style.visibility = "visible";
+    img.src = v;
+  }
+
+  function checkCover(url, done) {
+    url = String(url || "").trim();
+    if (!url) { done({ ok: false, msg: "مفيش رابط غلاف" }); return; }
+    var img = new Image();
+    var finished = false;
+    var timer = setTimeout(function () {
+      if (!finished) { finished = true; done({ ok: false, msg: "الصورة واخدة وقت — يمكن الرابط غلط" }); }
+    }, 15000);
+    img.onload = function () {
+      if (finished) return;
+      finished = true; clearTimeout(timer);
+      var w = img.naturalWidth, h = img.naturalHeight;
+      var ratio = w / h;
+      var warn = (Math.abs(ratio - 2 / 3) > 0.12) ? " · النسبة مش ٢:٣ (هتتقص في الكارت)" : "";
+      var base = w + "×" + h + " بكسل" + warn;
+      fetch(url, { method: "HEAD" }).then(function (r) {
+        var len = num(r.headers.get("content-length"));
+        var big = len && len > COVER_MAX_KB * 1024 ? " · الصورة كبيرة (" + sizeText(len) + ") صغّرها" : "";
+        done({ ok: true, w: w, h: h, size: len, msg: base + (len ? " · " + sizeText(len) : "") + big });
+      }).catch(function () {
+        done({ ok: true, w: w, h: h, size: 0, msg: base });
+      });
+    };
+    img.onerror = function () {
+      if (finished) return;
+      finished = true; clearTimeout(timer);
+      done({ ok: false, msg: "الرابط مش صورة أو مش شغال" });
+    };
+    img.src = url;
+  }
+
+  function refreshEditorWarnings() {
+    var d = $("#edDesc").value.trim();
+    $("#edDescHint").textContent = d.length > 500 ? "الوصف طويل (" + d.length + " حرف) — الأفضل أقل من ٥٠٠" : (d.length ? d.length + " حرف" : "");
+
+    var tagCount = Object.keys(tagsFromText($("#edTags").value)).length;
+    $("#edTagsHint").textContent = tagCount > 6 ? "الوسوم كتير (" + tagCount + ") — ٦ أو أقل أفضل" : "افصل بينهم بفاصلة";
+
+    var cover = $("#edCover").value.trim();
+    var shared = 0;
+    Object.keys(S.titles).forEach(function (id) {
+      if (S.editing && id === S.editing.id) return;
+      if (String(S.titles[id].cover || "").trim() === cover && cover) shared++;
+    });
+    if (shared) $("#edCoverInfo").textContent = "نفس الغلاف مستخدم في " + shared + " عمل تاني";
+  }
+
+  function copyText(txt, okMsg) {
+    var t = String(txt || "");
+    if (!t) { toast("مفيش حاجة تتنسخ", true); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast(okMsg || "اتنسخ"); })
+        .catch(function () { fallbackCopy(t, okMsg); });
+    } else fallbackCopy(t, okMsg);
+  }
+  function fallbackCopy(t, okMsg) {
+    var ta = document.createElement("textarea");
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(okMsg || "اتنسخ"); } catch (e) { toast("مش قادر أنسخ", true); }
+    ta.remove();
+  }
+
+  function downloadFile(name, content, mime) {
+    var blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  /* غلاف SVG بالاسم */
+  function svgCover(name) {
+    var t = String(name || "بدون اسم").trim() || "بدون اسم";
+    var words = t.split(/\s+/);
+    var lines = [], cur = "";
+    words.forEach(function (w) {
+      if ((cur + " " + w).trim().length > 14 && cur) { lines.push(cur.trim()); cur = w; }
+      else cur = (cur + " " + w).trim();
+    });
+    if (cur) lines.push(cur);
+    lines = lines.slice(0, 4);
+    var tspans = lines.map(function (l, i) {
+      return '<tspan x="300" dy="' + (i ? 62 : 0) + '">' + esc(l) + "</tspan>";
+    }).join("");
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" stop-color="#0b0f19"/><stop offset="0.6" stop-color="#1c1427"/>' +
+      '<stop offset="1" stop-color="#ff4757"/></linearGradient></defs>' +
+      '<rect width="600" height="900" fill="url(#g)"/>' +
+      '<text x="300" y="430" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="52">' + tspans + "</text>" +
+      '<text x="300" y="840" text-anchor="middle" fill="#ffffff" opacity="0.6" font-family="sans-serif" font-size="22">EXODIA LIBRARY</text>' +
+      "</svg>";
+  }
+
+  function shrinkImage(file) {
+    var img = new Image();
+    var url = URL.createObjectURL(file);
+    img.onload = function () {
+      var maxW = 800;
+      var scale = Math.min(1, maxW / img.naturalWidth);
+      var w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+      var cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(img, 0, 0, w, h);
+      var type = "image/webp";
+      var data = cv.toDataURL(type, 0.82);
+      if (data.indexOf("data:image/webp") !== 0) { type = "image/jpeg"; data = cv.toDataURL(type, 0.85); }
+      var a = document.createElement("a");
+      a.href = data;
+      a.download = (String(file.name || "cover").replace(/\.[^.]+$/, "") || "cover") + (type === "image/webp" ? ".webp" : ".jpg");
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      toast("اتصغّرت لـ " + w + "×" + h + " — ارفعها من المعرض");
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); toast("مش قادر أقرا الصورة", true); };
+    img.src = url;
+  }
+
+  /* ================= Cloudinary ================= */
+  function cloudOk() {
+    return !!CLOUD_NAME && !!UPLOAD_PRESET && !/PUT_YOUR/i.test(CLOUD_NAME + UPLOAD_PRESET);
+  }
+  function cloudMsg() {
+    return "حط CLOUD_NAME و UPLOAD_PRESET في أول admin.html الأول — الخطوات في steps-admin.txt";
+  }
+
+  function cloudErr(body, status) {
+    var m = (body && body.error && body.error.message) ? String(body.error.message) : "";
+    var l = m.toLowerCase();
+    if (status === 401 || l.indexOf("unsigned") > -1 || l.indexOf("whitelist") > -1) {
+      return "الـ preset مش مسموح للرفع من غير تسجيل — من Cloudinary: Settings ← Upload ← Upload presets ← اختار الـ preset ← Signing Mode = Unsigned ← Save";
+    }
+    if (l.indexOf("preset") > -1 && (l.indexOf("not found") > -1 || l.indexOf("invalid") > -1)) {
+      return "اسم الـ preset غلط — راجع UPLOAD_PRESET في أول الملف";
+    }
+    if (status === 404 || (l.indexOf("cloud") > -1 && l.indexOf("not found") > -1)) {
+      return "اسم الكلاود غلط — راجع CLOUD_NAME في أول الملف";
+    }
+    if (l.indexOf("file size too large") > -1 || l.indexOf("too large") > -1) {
+      return "الملف أكبر من حد حسابك على Cloudinary (١٠ ميجا للصورة و١٠٠ ميجا للفيديو في الخطة المجانية) — صغّر الملف أو حط رابط يوتيوب";
+    }
+    if (l.indexOf("invalid image") > -1 || l.indexOf("unsupported") > -1 || l.indexOf("not allowed") > -1 || l.indexOf("invalid file") > -1) {
+      return "نوع الملف مش مسموح في الـ preset — من Cloudinary: Upload presets ← Allowed formats";
+    }
+    if (m) return "Cloudinary رفض الملف: " + m;
+    return "الرفع فشل (كود " + status + ") — جرّب تاني";
+  }
+
+  function uploadFile(file, opts) {
+    var fd = new FormData();
+    fd.append("file", file);
+    fd.append("upload_preset", UPLOAD_PRESET);
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", "https://api.cloudinary.com/v1_1/" + encodeURIComponent(CLOUD_NAME) + "/auto/upload");
+    xhr.upload.onprogress = function (e) {
+      if (e.lengthComputable && opts.onProgress) opts.onProgress(Math.round(e.loaded / e.total * 100));
+    };
+    xhr.onload = function () {
+      var body = null;
+      try { body = JSON.parse(xhr.responseText); } catch (e) {}
+      if (xhr.status >= 200 && xhr.status < 300 && body && body.secure_url) opts.onDone(body);
+      else opts.onFail(cloudErr(body, xhr.status));
+    };
+    xhr.onerror = function () { opts.onFail("الرفع وقف — اتأكد من النت وجرّب تاني"); };
+    xhr.onabort = function () { if (opts.onAbort) opts.onAbort(); };
+    xhr.send(fd);
+    return xhr;
+  }
+
+  /* رفع الغلاف */
+  function startCoverUpload(file) {
+    if (!cloudOk()) { toast(cloudMsg(), true); return; }
+    if (file.size > 10 * 1024 * 1024) {
+      toast("الصورة أكبر من ١٠ ميجا (حد الخطة المجانية) — اضغط «صغّر صورة» الأول", true);
+      return;
+    }
+    var row = $("#edCoverUp"), fill = $("#edCoverUpFill"), msg = $("#edCoverUpMsg");
+    row.style.display = "flex";
+    fill.style.width = "0%";
+    msg.className = "up-msg";
+    msg.textContent = "بيبدأ الرفع… (" + sizeText(file.size) + ")";
+    $("#edCoverCancel").style.display = "inline-block";
+
+    S.coverXhr = uploadFile(file, {
+      onProgress: function (p) {
+        fill.style.width = p + "%";
+        msg.textContent = p + "% من " + sizeText(file.size);
+      },
+      onDone: function (body) {
+        $("#edCover").value = body.secure_url;
+        rememberCover(body.secure_url);
+        updateCoverPrev();
+        S.dirty = true;
+        msg.className = "up-msg ok";
+        msg.textContent = "اترفع ✓";
+        checkCover(body.secure_url, function (r) {
+          $("#edCoverInfo").textContent = r.msg;
+        });
+        setTimeout(function () { row.style.display = "none"; }, 1600);
+      },
+      onFail: function (m) {
+        fill.style.width = "0%";
+        msg.className = "up-msg bad";
+        msg.textContent = m;
+        $("#edCoverCancel").style.display = "none";
+      },
+      onAbort: function () {
+        fill.style.width = "0%";
+        msg.className = "up-msg bad";
+        msg.textContent = "اتلغى — الغلاف زي ما كان";
+        $("#edCoverCancel").style.display = "none";
+      }
+    });
+  }
+
+  /* رفع فيديو/صورة حلقة */
+  function startEpUpload(i, file) {
+    if (!cloudOk()) { toast(cloudMsg(), true); return; }
+    if (file.size > 100 * 1024 * 1024) {
+      toast("الفيديو أكبر من ١٠٠ ميجا (حد الخطة المجانية) — ارفعه على يوتيوب وحط الرابط هنا", true);
+      return;
+    }
+    var row = $('.ad-ep[data-i="' + i + '"] .up-row');
+    if (!row) return;
+    var fill = row.querySelector(".up-fill"), msg = row.querySelector(".up-msg"), cancel = row.querySelector('[data-act="cancel-up"]');
+    row.style.display = "flex";
+    fill.style.width = "0%";
+    msg.className = "up-msg";
+    msg.textContent = "بيبدأ الرفع… (" + sizeText(file.size) + ")";
+    cancel.style.display = "inline-block";
+
+    S.epXhr = uploadFile(file, {
+      onProgress: function (p) {
+        fill.style.width = p + "%";
+        msg.textContent = p + "% من " + sizeText(file.size);
+      },
+      onDone: function (body) {
+        S.eps[i].url = body.secure_url;
+        S.dirty = true;
+        var input = $('.ad-ep[data-i="' + i + '"] [data-f="url"]');
+        if (input) input.value = body.secure_url;
+        msg.className = "up-msg ok";
+        msg.textContent = "اترفع ✓";
+        updateEpWarn(i);
+        setTimeout(function () { row.style.display = "none"; }, 1600);
+      },
+      onFail: function (m) {
+        fill.style.width = "0%";
+        msg.className = "up-msg bad";
+        msg.textContent = m;
+        cancel.style.display = "none";
+      },
+      onAbort: function () {
+        fill.style.width = "0%";
+        msg.className = "up-msg bad";
+        msg.textContent = "اتلغى — الرابط زي ما كان";
+        cancel.style.display = "none";
+      }
+    });
+  }
+
+  /* ================= الشيت ================= */
+  var sheetHandler = null;
+
+  function openSheet(title, html, handler) {
+    $("#sheetTitle").textContent = title || "";
+    $("#sheetBody").innerHTML = html || "";
+    sheetHandler = handler || null;
+    $("#sheet").classList.add("show");
+    $("#sheetMask").classList.add("show");
+  }
+  function closeSheet() {
+    $("#sheet").classList.remove("show");
+    $("#sheetMask").classList.remove("show");
+    sheetHandler = null;
+  }
+
+  /* ---------- إجراءات العمل ---------- */
+  function rowSheet(id) {
+    var t = dataOf(id);
+    var isDraft = !!S.drafts[id];
+    var html =
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="edit" type="button">✏ تعديل</button>' +
+        '<button class="ad-mini" data-a="rename" type="button">📝 تغيير الاسم</button>' +
+        '<button class="ad-mini" data-a="status" type="button">🔁 ' + (t.status === "مكتملة" ? "خليها مستمرة" : "خليها مكتملة") + "</button>" +
+        '<button class="ad-mini" data-a="dupe" type="button">📑 نسخ العمل</button>' +
+      "</div>" +
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="preview" type="button">👁 معاينة</button>' +
+        '<button class="ad-mini" data-a="site" type="button">🌐 على الموقع</button>' +
+        (isDraft
+          ? '<button class="ad-mini" data-a="publish" type="button">🚀 انشر</button>'
+          : '<button class="ad-mini" data-a="draft" type="button">📥 حوّلها مسودة</button>') +
+        (S.drafts[id] && S.titles[id] ? '<button class="ad-mini" data-a="diff" type="button">🔀 مقارنة</button>' : "") +
+      "</div>" +
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="versions" type="button">🕓 نسخ قديمة</button>' +
+        '<button class="ad-mini" data-a="sched" type="button">⏰ نشر مجدول</button>' +
+        '<button class="ad-mini danger" data-a="del" type="button">🗑 حذف</button>' +
+      "</div>";
+
+    openSheet(clip(t.title || "عمل", 26), html, function (a) {
+      if (a === "edit") { closeSheet(); openEditor(id); }
+      if (a === "rename") renameSheet(id);
+      if (a === "status") {
+        var cur = dataOf(id);
+        var next = cur.status === "مكتملة" ? "مستمرة" : "مكتملة";
+        var obj = JSON.parse(JSON.stringify(cur));
+        obj.status = next;
+        var p = S.drafts[id] && !S.titles[id] ? "drafts/" + id : "titles/" + id;
+        safeWrite(p, "PUT", obj).then(function () {
+          if (p.indexOf("drafts") === 0) S.drafts[id] = obj; else S.titles[id] = obj;
+          markEdit(id); addLog("edit", id, obj.title, "الحالة: " + next);
+          closeSheet(); renderAll(); toast("الحالة بقت: " + next);
+        }).catch(function (e) { toast(writeErr(e), true); });
+      }
+      if (a === "dupe") { closeSheet(); duplicateTitle(id); }
+      if (a === "preview") previewSheet(id);
+      if (a === "site") { copyText(t.title || "", "اتنسخ الاسم — ابحث بيه على الموقع"); window.open("index.html", "_blank"); }
+      if (a === "publish") { closeSheet(); publishDraft(id); }
+      if (a === "draft") { closeSheet(); toDraft(id); }
+      if (a === "diff") diffSheet(id);
+      if (a === "versions") versionsSheet(id);
+      if (a === "sched") scheduleSheet(id);
+      if (a === "del") { closeSheet(); deleteTitle(id); }
+    });
+  }
+
+  function renameSheet(id) {
+    var t = dataOf(id);
+    var html = '<input id="renInput" class="field" type="text" value="' + esc(t.title || "") + '">' +
+      '<div class="ad-line"><button class="btn-primary" data-a="ok" type="button">حفظ</button></div>';
+    openSheet("تغيير الاسم", html, function (a) {
+      if (a !== "ok") return;
+      var v = $("#renInput").value.trim();
+      if (!v) { toast("اكتب اسم", true); return; }
+      var obj = JSON.parse(JSON.stringify(dataOf(id)));
+      obj.title = v;
+      var p = (S.drafts[id] && !S.titles[id]) ? "drafts/" + id : "titles/" + id;
+      safeWrite(p, "PUT", obj).then(function () {
+        if (p.indexOf("drafts") === 0) S.drafts[id] = obj; else S.titles[id] = obj;
+        markEdit(id); addLog("edit", id, v, "اسم جديد");
+        closeSheet(); renderAll(); toast("اتغير الاسم");
+      }).catch(function (e) { toast(writeErr(e), true); });
+    });
+  }
+
+  function duplicateTitle(id) {
+    var src = S.titles[id] || S.drafts[id];
+    if (!src) return;
+    var copy = JSON.parse(JSON.stringify(src));
+    copy.title = (copy.title || "عمل") + " (نسخة)";
+    copy.ts = Date.now();
+    delete copy._draft; delete copy.publishAt; delete copy.updated;
+    var nid = uid("w");
+    safeWrite("titles/" + nid, "PUT", copy).then(function () {
+      S.titles[nid] = copy; markEdit(nid); addLog("add", nid, copy.title, "نسخة من " + (src.title || ""));
+      renderAll(); toast("اتعملت نسخة"); openEditor(nid);
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  function publishDraft(id) {
+    var d = S.drafts[id];
+    if (!d) return;
+    var obj = cleanTitle(d);
+    safeWrite("titles/" + id, "PUT", obj).then(function () {
+      return safeWrite("drafts/" + id, "DELETE");
+    }).then(function () {
+      S.titles[id] = obj;
+      delete S.drafts[id];
+      markEdit(id);
+      addLog("add", id, obj.title, "نشر");
+      renderAll(); toast("اتنشر على الموقع");
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  function toDraft(id) {
+    var t = S.titles[id];
+    if (!t) return;
+    var d = JSON.parse(JSON.stringify(t));
+    d.updated = Date.now();
+    d._draft = true;
+    safeWrite("drafts/" + id, "PUT", d).then(function () {
+      S.drafts[id] = d;
+      renderAll();
+      toast("بقت مسودة — المنشور زي ما هو");
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  function scheduleSheet(id) {
+    var d = S.drafts[id] || S.titles[id] || {};
+    var cur = num(d.publishAt);
+    var val = cur ? new Date(cur - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : "";
+    var html = '<div class="ad-hint">العمل هيتنشر أول ما تفتح اللوحة بعد الوقت ده (مش جدولة على السيرفر).</div>' +
+      '<input id="schedIn" class="field" type="datetime-local" value="' + esc(val) + '">' +
+      '<div class="ad-line"><button class="btn-primary" data-a="ok" type="button">حفظ</button>' +
+      '<button class="ad-mini" data-a="clear" type="button">شيل الجدولة</button></div>';
+    openSheet("نشر مجدول", html, function (a) {
+      var base = JSON.parse(JSON.stringify(S.drafts[id] || S.titles[id] || {}));
+      if (a === "clear") {
+        delete base.publishAt;
+        writeSched(id, base, "اتشالت الجدولة");
+        return;
+      }
+      if (a !== "ok") return;
+      var v = $("#schedIn").value;
+      if (!v) { toast("اختار وقت", true); return; }
+      base.publishAt = new Date(v).getTime();
+      if (!S.drafts[id]) { base._draft = true; base.updated = Date.now(); }
+      writeSched(id, base, "اتظبطت الجدولة: " + fmtDate(base.publishAt));
+    });
+  }
+
+  function writeSched(id, obj, msg) {
+    var p = "drafts/" + id;
+    safeWrite(p, "PUT", obj).then(function () {
+      S.drafts[id] = obj;
+      renderAll(); closeSheet(); toast(msg);
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  function previewSheet(id) {
+    var t = dataOf(id);
+    var cover = String(t.cover || "").trim();
+    var eps = epList(t);
+    var html =
+      '<div class="manga-card" style="width:100%;max-width:300px;margin:0 auto">' +
+        '<div class="image-container" style="height:230px">' +
+          (cover ? '<img src="' + esc(cover) + '" alt="">' : '<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:40px">📚</div>') +
+        "</div>" +
+        '<div class="manga-title">' + esc(t.title || "بدون اسم") + "</div>" +
+        '<div class="manga-info"><span>' + esc(t.type || "—") + "</span><span>" + esc(t.status || "—") + "</span></div>" +
+      "</div>" +
+      '<div style="margin-top:12px">' +
+        '<div class="ad-hint">' + esc(t.desc || "مفيش وصف") + "</div>" +
+        '<div class="ad-hint">الوسوم: ' + esc(tagsText(t.tags) || "—") + "</div>" +
+        '<div class="ad-hint">' + epWord(eps.length) + "</div>" +
+        eps.slice(0, 30).map(function (e) {
+          return '<div class="chk-row"><span class="lvl">▶</span><span class="nm">' + esc(e.title || "حلقة") + "</span></div>";
+        }).join("") +
+      "</div>";
+    openSheet("معاينة", html, null);
+  }
+
+  /* ---------- مكتبة الأغلفة ---------- */
+  function coversSheet() {
+    var map = {}, list = [];
+    Object.keys(S.titles).forEach(function (id) {
+      var c = String(S.titles[id].cover || "").trim();
+      if (c && !map[c]) { map[c] = 1; list.push({ url: c, name: S.titles[id].title || "" }); }
+    });
+    LS.get("ad_cover_hist", []).forEach(function (h) {
+      if (h && h.url && !map[h.url]) { map[h.url] = 1; list.push(h); }
+    });
+    var html = list.length
+      ? '<div class="sheet-list">' + list.map(function (it) {
+          return '<div class="pick-row" data-a="pick" data-url="' + esc(it.url) + '">' +
+            '<img src="' + esc(it.url) + '" alt="" onerror="this.style.visibility=\'hidden\'">' +
+            '<span class="nm">' + esc(it.name || it.url) + "</span></div>";
+        }).join("") + "</div>"
+      : '<div class="ad-empty">مفيش أغلفة مستخدمة قبل كده.</div>';
+    openSheet("مكتبة الأغلفة", html, function (a, btn) {
+      if (a !== "pick") return;
+      var url = btn.getAttribute("data-url");
+      $("#edCover").value = url;
+      updateCoverPrev();
+      S.dirty = true;
+      closeSheet();
+      toast("اتحط الغلاف");
+    });
+  }
+
+  function rememberCover(url) {
+    if (!url) return;
+    var h = LS.get("ad_cover_hist", []);
+    h = h.filter(function (x) { return x && x.url !== url; });
+    h.unshift({ url: url, name: $("#edTitle").value.trim() });
+    LS.set("ad_cover_hist", h.slice(0, 40));
+  }
+
+  /* ---------- السجل ---------- */
+  function logEntries() {
+    var arr = [];
+    Object.keys(S.log || {}).forEach(function (k) {
+      var e = S.log[k] || {};
+      arr.push({ key: k, ts: num(e.ts), act: e.act || "", id: e.id || "", name: e.name || "", note: e.note || "" });
+    });
+    return arr.sort(function (a, b) { return b.ts - a.ts; });
+  }
+
+  function logSheet() {
+    var all = logEntries();
+    var local = LS.get("ad_local_log", []);
+    var ids = {};
+    all.forEach(function (e) { if (e.id) ids[e.id] = e.name || e.id; });
+    local.forEach(function (e) { if (e.id) ids[e.id] = e.name || e.id; });
+
+    var opts = '<option value="">كل الأعمال</option>' + Object.keys(ids).map(function (id) {
+      return '<option value="' + esc(id) + '">' + esc(clip(ids[id], 26)) + "</option>";
+    }).join("");
+
+    var html = '<div class="ad-sortrow"><select id="logFilter" class="field">' + opts + "</select>" +
+      '<button class="ad-mini" data-a="prune" type="button">مسح الأقدم من ٣٠ يوم</button></div>' +
+      '<div id="logBody"></div>';
+    openSheet("آخر التغييرات", html, function (a) {
+      if (a === "prune") pruneLog();
+    });
+
+    function paint() {
+      var f = $("#logFilter") ? $("#logFilter").value : "";
+      var rows = all;
+      if (f) rows = rows.filter(function (e) { return e.id === f; });
+      var loc = local;
+      if (f) loc = loc.filter(function (e) { return e.id === f; });
+      var merged = rows.concat(loc.map(function (e) { return { ts: num(e.ts), act: e.act, id: e.id, name: e.name, note: (e.note || "") + " (من الجهاز)" }; }));
+      merged.sort(function (a, b) { return b.ts - a.ts; });
+      merged = merged.slice(0, 30);
+
+      var body = $("#logBody");
+      if (!body) return;
+      body.innerHTML = merged.length
+        ? merged.map(function (e) {
+            var cls = e.act === "add" ? "log-add" : e.act === "edit" ? "log-edit" : e.act === "del" ? "log-del" : "log-other";
+            var label = e.act === "add" ? "إضافة" : e.act === "edit" ? "تعديل" : e.act === "del" ? "حذف" : (e.act || "—");
+            return '<div class="log-row"><span class="log-tag ' + cls + '">' + label + "</span>" +
+              '<span class="nm" style="flex:1">' + esc(clip(e.name || "—", 22)) + (e.note ? " · " + esc(clip(e.note, 20)) : "") + "</span>" +
+              '<span class="log-time">' + fmtDate(e.ts) + "</span></div>";
+          }).join("")
+        : '<div class="ad-empty">مفيش تغييرات مسجلة.</div>';
+
+      if (merged.length && Date.now() - merged[0].ts > 7 * 864e5) {
+        body.innerHTML = '<div class="ad-hint">آخر تعديل كان من ' + fmtDate(merged[0].ts) + " — بقالك فترة مش بتعدل.</div>" + body.innerHTML;
+      }
+    }
+    paint();
+    var f = $("#logFilter");
+    if (f) f.addEventListener("change", paint);
+  }
+
+  function pruneLog() {
+    var cut = Date.now() - 30 * 864e5, n = 0;
+    Object.keys(S.log || {}).forEach(function (k) {
+      if (num(S.log[k].ts) < cut) {
+        n++;
+        safeWrite("meta/log/" + k, "DELETE").catch(function () {});
+        delete S.log[k];
+      }
+    });
+    toast(n ? "اتمسح " + n + " سطر قديم" : "مفيش حاجة قديمة");
+    closeSheet();
+  }
+
+  /* ---------- الفحص ---------- */
+  function runChecks() {
+    var out = [], seen = {};
+    Object.keys(S.titles).forEach(function (id) {
+      var t = S.titles[id] || {};
+      var rawName = String(t.title || "");
+      var nm = normName(rawName);
+      if (!rawName.trim()) out.push({ lvl: "err", id: id, msg: "عمل من غير اسم" });
+      if (seen[nm]) out.push({ lvl: "warn", id: id, msg: "اسم مكرر: " + rawName });
+      seen[nm] = 1;
+      if (/\s{2,}/.test(rawName)) out.push({ lvl: "warn", id: id, msg: "مسافات زيادة في الاسم" });
+      if (/[<>{}|\\^~`]/.test(rawName)) out.push({ lvl: "warn", id: id, msg: "رموز غريبة في الاسم" });
+      if (!String(t.cover || "").trim()) out.push({ lvl: "warn", id: id, msg: "من غير غلاف" });
+      if (!String(t.desc || "").trim()) out.push({ lvl: "warn", id: id, msg: "من غير وصف" });
+      else if (String(t.desc).length > 500) out.push({ lvl: "warn", id: id, msg: "الوصف طويل (" + String(t.desc).length + " حرف)" });
+      if (TYPES.indexOf(String(t.type || "")) < 0) out.push({ lvl: "err", id: id, msg: "النوع مش من الأربعة: " + (t.type || "فاضي") });
+      if (Object.keys(tagsFromText(tagsText(t.tags))).length > 6) out.push({ lvl: "warn", id: id, msg: "وسوم أكتر من ٦" });
+
+      var eps = epList(t), urls = {}, names = {};
+      if (!eps.length) out.push({ lvl: "warn", id: id, msg: "من غير حلقات" });
+      eps.forEach(function (ep) {
+        var u = String(ep.url || "").trim();
+        if (!u) out.push({ lvl: "err", id: id, msg: "حلقة من غير رابط: " + (ep.title || "") });
+        else {
+          if (urls[u]) out.push({ lvl: "warn", id: id, msg: "رابط مكرر: " + clip(u, 28) });
+          urls[u] = 1;
+          if (/\s/.test(u)) out.push({ lvl: "err", id: id, msg: "مسافة في رابط: " + clip(u, 28) });
+          if (/[\u0600-\u06FF]/.test(u)) out.push({ lvl: "err", id: id, msg: "حروف عربية في رابط: " + clip(u, 28) });
+          if (!/^https?:\/\//i.test(u)) out.push({ lvl: "warn", id: id, msg: "الرابط مش http: " + clip(u, 28) });
+        }
+        var nmn = normName(ep.title);
+        if (nmn && names[nmn]) out.push({ lvl: "warn", id: id, msg: "اسم حلقة مكرر: " + ep.title });
+        names[nmn] = 1;
+      });
+    });
+    return out;
+  }
+
+  function checksSheet() {
+    var list = runChecks();
+    var errs = list.filter(function (x) { return x.lvl === "err"; }).length;
+    var html = '<div class="ad-hint">' + (list.length ? errs + " خطأ و" + (list.length - errs) + " تنبيه" : "مفيش أي مشكلة ✓") + "</div>" +
+      (list.length ? '<div class="sheet-list">' + list.slice(0, 80).map(function (x) {
+        var t = S.titles[x.id] || {};
+        return '<div class="chk-row"><span class="lvl">' + (x.lvl === "err" ? "⛔" : "⚠") + "</span>" +
+          '<span class="nm">' + esc(clip(t.title || "?", 16)) + " · " + esc(x.msg) + "</span>" +
+          '<button class="ad-mini" data-a="go" data-id="' + esc(x.id) + '" type="button">افتح</button></div>';
+      }).join("") + "</div>" : "") +
+      '<div class="ad-line" style="margin-top:10px"><button class="ad-mini" data-a="file" type="button">⬇ نزّل التقرير</button></div>';
+    openSheet("فحص المكتبة", html, function (a, btn) {
+      if (a === "go") { closeSheet(); openEditor(btn.getAttribute("data-id")); }
+      if (a === "file") {
+        var txt = list.map(function (x) { return (x.lvl === "err" ? "[خطأ] " : "[تنبيه] ") + (S.titles[x.id] || {}).title + " — " + x.msg; }).join("\n");
+        downloadFile("check-" + fmtDay() + ".txt", txt || "مفيش مشاكل");
+      }
+    });
+  }
+
+  /* ---------- إحصائيات ---------- */
+  function statsSheet() {
+    var ids = Object.keys(S.titles);
+    var eps = ids.reduce(function (a, id) { return a + epList(S.titles[id]).length; }, 0);
+    var noeps = ids.filter(function (id) { return !epList(S.titles[id]).length; }).length;
+    var nocover = ids.filter(function (id) { return !String(S.titles[id].cover || "").trim(); }).length;
+    var views = Object.keys(S.views).reduce(function (a, k) { return a + num(S.views[k]); }, 0);
+    var top = ids.slice().sort(function (a, b) { return num(S.views[b]) - num(S.views[a]); }).slice(0, 5);
+    var avg = ids.length ? (eps / ids.length).toFixed(1) : "0";
+    var big = ids.slice().sort(function (a, b) { return epList(S.titles[b]).length - epList(S.titles[a]).length; })[0];
+    var small = ids.slice().sort(function (a, b) { return epList(S.titles[a]).length - epList(S.titles[b]).length; })[0];
+    var sizeKb = Math.round(JSON.stringify({ titles: S.titles, drafts: S.drafts }).length / 1024);
+
+    var html = '<div class="st-grid">' +
+      cell(ids.length, "عمل منشور") + cell(eps, "حلقة") +
+      cell(Object.keys(S.drafts).length, "مسودة") + cell(views, "مشاهدة") +
+      cell(noeps, "من غير حلقات") + cell(nocover, "من غير غلاف") +
+      cell(avg, "متوسط الحلقات") + cell(sizeKb + " KB", "حجم البيانات") +
+      "</div>" +
+      (big ? '<div class="ad-hint" style="margin-top:10px">أكبر عمل: ' + esc(clip(S.titles[big].title, 22)) + " (" + epList(S.titles[big]).length + " حلقة)</div>" : "") +
+      (small ? '<div class="ad-hint">أصغر عمل: ' + esc(clip(S.titles[small].title, 22)) + " (" + epList(S.titles[small]).length + " حلقة)</div>" : "") +
+      (top.length ? '<div class="ad-hint" style="margin-top:8px">الأكثر مشاهدة:</div>' +
+        top.map(function (id) {
+          return '<div class="chk-row"><span class="lvl">👁</span><span class="nm">' + esc(clip(S.titles[id].title, 24)) + "</span><span>" + num(S.views[id]) + "</span></div>";
+        }).join("") : "");
+    openSheet("إحصائيات", html, null);
+
+    function cell(v, l) { return '<div class="st-cell"><b>' + esc(v) + "</b><span>" + esc(l) + "</span></div>"; }
+  }
+
+  /* ---------- نسخ احتياطي ---------- */
+  function makeBackup(tag) {
+    var key = fmtDay();
+    if (!S.backups) S.backups = {};
+    var payload = { ts: Date.now(), tag: tag || "manual", titles: S.titles };
+    return safeWrite("backups/" + key, "PUT", payload).then(function () {
+      S.backups[key] = payload;
+      pruneBackups();
+      return key;
+    });
+  }
+
+  function pruneBackups() {
+    var keys = Object.keys(S.backups || {}).sort();
+    if (keys.length <= 7) return;
+    keys.slice(0, keys.length - 7).forEach(function (k) {
+      safeWrite("backups/" + k, "DELETE").catch(function () {});
+      delete S.backups[k];
+    });
+  }
+
+  function backupsSheet() {
+    var keys = Object.keys(S.backups || {}).sort().reverse();
+    var html =
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="now" type="button">💾 خد نسخة دلوقتي</button>' +
+        '<button class="ad-mini" data-a="json" type="button">⬇ ملف JSON</button>' +
+        '<button class="ad-mini" data-a="csv" type="button">⬇ CSV</button>' +
+      "</div>" +
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="epcsv" type="button">⬇ حلقات CSV</button>' +
+        '<button class="ad-mini" data-a="links" type="button">⬇ كل الروابط</button>' +
+        '<button class="ad-mini" data-a="summary" type="button">⬇ ملخص نصي</button>' +
+      "</div>" +
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="copy" type="button">⧉ انسخ JSON</button>' +
+        '<button class="ad-mini" data-a="import" type="button">📥 استيراد</button>' +
+        '<button class="ad-mini danger" data-a="wipe" type="button">🧨 امسح كل حاجة</button>' +
+      "</div>" +
+      '<div class="ad-hint" style="margin-top:10px">نسخ محفوظة في قاعدة البيانات (آخر ٧ أيام):</div>' +
+      (keys.length ? keys.map(function (k) {
+        var b = S.backups[k] || {};
+        return '<div class="chk-row"><span class="lvl">🗂</span>' +
+          '<span class="nm">' + esc(k) + " · " + Object.keys(b.titles || {}).length + " عمل</span>" +
+          '<button class="ad-mini" data-a="cmp" data-key="' + esc(k) + '" type="button">قارن</button>' +
+          '<button class="ad-mini" data-a="restore" data-key="' + esc(k) + '" type="button">رجّع</button></div>';
+      }).join("") : '<div class="ad-empty">مفيش نسخ محفوظة بعد.</div>');
+
+    openSheet("نسخ احتياطي وتصدير", html, function (a, btn) {
+      if (a === "now") makeBackup("manual").then(function (k) { toast("اتعملت نسخة " + k); closeSheet(); }).catch(function (e) { toast(writeErr(e), true); });
+      if (a === "json") exportJson();
+      if (a === "csv") exportTitlesCsv();
+      if (a === "epcsv") exportEpisodesCsv();
+      if (a === "links") exportLinks();
+      if (a === "summary") exportSummary();
+      if (a === "copy") copyText(JSON.stringify({ titles: S.titles }, null, 2), "اتنسخ كل الـJSON");
+      if (a === "import") importSheet();
+      if (a === "wipe") wipeAll();
+      if (a === "restore") restoreBackup(btn.getAttribute("data-key"));
+      if (a === "cmp") diffBackup(btn.getAttribute("data-key"));
+    });
+  }
+
+  function diffBackup(key) {
+    var b = (S.backups || {})[key];
+    if (!b || !b.titles) { toast("النسخة دي فاضية", true); return; }
+    var old = b.titles, cur = S.titles, rows = [];
+    Object.keys(cur).forEach(function (id) {
+      if (!old[id]) rows.push('<div class="chk-row"><span class="lvl diff-add">+</span><span class="nm">' + esc(clip(cur[id].title || id, 24)) + " (جديد)</span></div>");
+      else if (JSON.stringify(old[id]) !== JSON.stringify(cur[id])) {
+        rows.push('<div class="chk-row"><span class="lvl diff-chg">≠</span><span class="nm">' + esc(clip(cur[id].title || id, 24)) + " (اتعدل)</span></div>");
+      }
+    });
+    Object.keys(old).forEach(function (id) {
+      if (!cur[id]) rows.push('<div class="chk-row"><span class="lvl diff-del">−</span><span class="nm">' + esc(clip((old[id] || {}).title || id, 24)) + " (اتمسح)</span></div>");
+    });
+    openSheet("مقارنة بنسخة " + key, rows.length ? rows.join("") : '<div class="ad-empty">مفيش فرق عن النسخة دي.</div>', null);
+  }
+
+  function bulkPublish() {
+    var ids = selIds().filter(function (id) { return !!S.drafts[id]; });
+    if (!ids.length) { toast("مفيش مسودات محددة", true); return; }
+    if (!confirm("هتنشر " + ids.length + " مسودة على الموقع؟")) return;
+    ids.reduce(function (p, id) {
+      return p.then(function () {
+        var obj = cleanTitle(S.drafts[id]);
+        return safeWrite("titles/" + id, "PUT", obj).then(function () {
+          return safeWrite("drafts/" + id, "DELETE");
+        }).then(function () {
+          S.titles[id] = obj;
+          delete S.drafts[id];
+          markEdit(id);
+          addLog("add", id, obj.title, "نشر جماعي");
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      clearSel(); renderAll(); toast("اتنشر " + ids.length);
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  function restoreBackup(key) {
+    var b = (S.backups || {})[key];
+    if (!b || !b.titles) { toast("النسخة دي فاضية", true); return; }
+    if (!confirm("هيتم استبدال كل الأعمال بنسخة " + key + ". متأكد؟")) return;
+    safeWrite("titles", "PUT", b.titles).then(function () {
+      S.titles = JSON.parse(JSON.stringify(b.titles));
+      addLog("edit", "", "", "استرجاع نسخة " + key);
+      closeSheet(); renderAll(); toast("اترجعت نسخة " + key);
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  function exportJson() {
+    downloadFile("titles-" + fmtDay() + ".json", JSON.stringify({ titles: S.titles, drafts: S.drafts }, null, 1), "application/json");
+    toast("الملف بينزل");
+  }
+
+  function toCsv(rows) {
+    return "\ufeff" + rows.map(function (r) {
+      return r.map(function (c) {
+        var s = String(c == null ? "" : c);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(",");
+    }).join("\n");
+  }
+
+  function exportTitlesCsv() {
+    var rows = [["id", "title", "type", "status", "episodes", "cover", "desc", "tags"]];
+    Object.keys(S.titles).forEach(function (id) {
+      var t = S.titles[id];
+      rows.push([id, t.title || "", t.type || "", t.status || "", epList(t).length, t.cover || "",
+        String(t.desc || "").replace(/\n/g, " "), tagsText(t.tags)]);
+    });
+    downloadFile("titles-" + fmtDay() + ".csv", toCsv(rows), "text/csv;charset=utf-8");
+    toast("CSV بينزل");
+  }
+
+  function exportEpisodesCsv() {
+    var rows = [["title", "title_id", "episode", "url"]];
+    Object.keys(S.titles).forEach(function (id) {
+      var t = S.titles[id];
+      epList(t).forEach(function (e) { rows.push([t.title || "", id, e.title || "", e.url || ""]); });
+    });
+    downloadFile("episodes-" + fmtDay() + ".csv", toCsv(rows), "text/csv;charset=utf-8");
+    toast("CSV الحلقات بينزل");
+  }
+
+  function exportLinks() {
+    var lines = [];
+    Object.keys(S.titles).forEach(function (id) {
+      epList(S.titles[id]).forEach(function (e) { if (e.url) lines.push(e.url); });
+    });
+    downloadFile("links-" + fmtDay() + ".txt", lines.join("\n"));
+    toast("كل الروابط في ملف");
+  }
+
+  function exportSummary() {
+    var lines = ["مكتبة الأنمي — " + fmtDay(), ""];
+    Object.keys(S.titles).forEach(function (id) {
+      var t = S.titles[id];
+      lines.push("- " + (t.title || "?") + " [" + (t.type || "?") + " / " + (t.status || "?") + "] — " + epList(t).length + " حلقة");
+    });
+    downloadFile("summary-" + fmtDay() + ".txt", lines.join("\n"));
+    toast("الملخص بينزل");
+  }
+
+  function wipeAll() {
+    var w = prompt('اكتب كلمة "امسح" عشان تأكد الحذف الكامل');
+    if (String(w || "").trim() !== "امسح") { toast("اتلغى"); return; }
+    makeBackup("before-wipe").then(function () {
+      return safeWrite("titles", "PUT", null);
+    }).then(function () {
+      S.titles = {};
+      addLog("del", "", "", "مسح كل الأعمال");
+      closeSheet(); renderAll(); toast("اتمسح كله — فيه نسخة محفوظة");
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  function importSheet() {
+    var html = '<div class="ad-hint">الصق JSON فيه { "titles": { ... } } أو اختر ملف.</div>' +
+      '<textarea id="impText" class="field" rows="5" placeholder=\'{ "titles": { } }\' dir="ltr"></textarea>' +
+      '<div class="ad-line"><button class="btn-primary" data-a="merge" type="button">دمج</button>' +
+      '<button class="ad-mini danger" data-a="replace" type="button">استبدال</button>' +
+      '<button class="ad-mini" data-a="file" type="button">اختر ملف</button></div>' +
+      '<input type="file" id="impFile" accept=".json,application/json" class="hidden">';
+    openSheet("استيراد", html, function (a) {
+      if (a === "file") { $("#impFile").click(); return; }
+      doImport(a);
+    });
+    $("#impFile").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { $("#impText").value = r.result; toast("اتقرأ الملف — اضغط دمج أو استبدال"); };
+      r.readAsText(f);
+    });
+  }
+
+  function doImport(mode) {
+    var txt = $("#impText") ? $("#impText").value : "";
+    var data = null;
+    try { data = JSON.parse(txt); } catch (e) { toast("الـJSON مش مظبوط", true); return; }
+    var map = data && data.titles ? data.titles : data;
+    if (!map || typeof map !== "object") { toast("مفيش أعمال في الملف", true); return; }
+    var ids = Object.keys(map);
+    if (!ids.length) { toast("الملف فاضي", true); return; }
+    if (mode === "replace" && !confirm("هيتم استبدال كل الأعمال بـ" + ids.length + " عمل. متأكد؟")) return;
+    var chain = mode === "replace"
+      ? safeWrite("titles", "PUT", map).then(function () { S.titles = map; })
+      : ids.reduce(function (p, id) {
+          return p.then(function () { return safeWrite("titles/" + id, "PUT", map[id]); });
+        }, Promise.resolve()).then(function () {
+          ids.forEach(function (id) { S.titles[id] = map[id]; });
+        });
+    chain.then(function () {
+      addLog("edit", "", "", "استيراد " + ids.length + " عمل");
+      closeSheet(); renderAll(); toast("اتستورد " + ids.length + " عمل");
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  /* ---------- نسخ قديمة + مقارنة ---------- */
+  function pushVersion(id, obj) {
+    var v = LS.get("ad_versions", {});
+    var arr = v[id] || [];
+    arr.unshift({ ts: Date.now(), data: obj });
+    v[id] = arr.slice(0, 3);
+    LS.set("ad_versions", v);
+  }
+
+  function versionsSheet(id) {
+    var v = (LS.get("ad_versions", {})[id] || []);
+    var html = v.length
+      ? v.map(function (x, i) {
+          return '<div class="chk-row"><span class="lvl">🕓</span><span class="nm">' + fmtDate(x.ts) + " · " + epWord(epList(x.data).length) + "</span>" +
+            '<button class="ad-mini" data-a="use" data-i="' + i + '" type="button">افتحها</button></div>';
+        }).join("")
+      : '<div class="ad-empty">مفيش نسخ قديمة محفوظة على الجهاز.</div>';
+    openSheet("نسخ قديمة", html + '<div class="ad-hint" style="margin-top:8px">آخر ٣ نسخ بتتحفظ على الجهاز مع كل حفظ.</div>', function (a, btn) {
+      if (a !== "use") return;
+      var x = v[num(btn.getAttribute("data-i"))];
+      if (!x) return;
+      closeSheet();
+      openEditor(id);
+      applyDataToEditor(x.data);
+      toast("دي نسخة " + fmtDate(x.ts) + " — راجعها وبعدين احفظ");
+    });
+  }
+
+  function applyDataToEditor(d) {
+    $("#edTitle").value = d.title || "";
+    setSelect("#edType", d.type || TYPES[0]);
+    setSelect("#edStatus", d.status || STATUSES[0]);
+    $("#edDesc").value = d.desc || "";
+    $("#edCover").value = d.cover || "";
+    $("#edAlt").value = d.alt || "";
+    $("#edTags").value = tagsText(d.tags);
+    S.eps = epList(d).map(function (e) { return { key: e.key, title: e.title, url: e.url, num: e.num || "" }; });
+    renderEps(); updateCoverPrev(); refreshEditorWarnings();
+    S.dirty = true;
+  }
+
+  function diffSheet(id) {
+    var a = S.titles[id] || {}, b = S.drafts[id] || {};
+    var rows = [];
+    ["title", "type", "status", "desc", "cover", "alt"].forEach(function (k) {
+      if (String(a[k] || "") !== String(b[k] || "")) {
+        rows.push('<div class="chk-row"><span class="lvl diff-chg">≠</span><span class="nm">' + k + ": " +
+          esc(clip(a[k] || "فاضي", 18)) + " ← " + esc(clip(b[k] || "فاضي", 18)) + "</span></div>");
+      }
+    });
+    var ea = {}, eb = {};
+    epList(a).forEach(function (e) { ea[e.title + "|" + e.url] = 1; });
+    epList(b).forEach(function (e) {
+      if (!ea[e.title + "|" + e.url]) rows.push('<div class="chk-row"><span class="lvl diff-add">+</span><span class="nm">' + esc(clip(e.title, 24)) + "</span></div>");
+      eb[e.title + "|" + e.url] = 1;
+    });
+    epList(a).forEach(function (e) {
+      if (!eb[e.title + "|" + e.url]) rows.push('<div class="chk-row"><span class="lvl diff-del">−</span><span class="nm">' + esc(clip(e.title, 24)) + "</span></div>");
+    });
+    openSheet("المسودة ضد المنشور", rows.length ? rows.join("") : '<div class="ad-empty">مفيش فرق.</div>', null);
+  }
+
+  /* ---------- العمليات الجماعية ---------- */
+  function bulkDelete() {
+    var ids = selIds();
+    if (!ids.length) return;
+    if (!confirm("هتحذف " + ids.length + " عمل بكل حلقاتهم. متأكد؟")) return;
+    makeBackup("before-bulk-delete").then(function () {
+      return ids.reduce(function (p, id) {
+        return p.then(function () { return safeWrite("titles/" + id, "DELETE"); });
+      }, Promise.resolve());
+    }).then(function () {
+      ids.forEach(function (id) { delete S.titles[id]; addLog("del", id, "", "حذف جماعي"); });
+      clearSel(); renderAll();
+      toast("اتحذف " + ids.length + " عمل — فيه نسخة محفوظة");
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  function bulkClearEps() {
+    var ids = selIds();
+    if (!ids.length) return;
+    if (!confirm("هتحذف كل حلقات " + ids.length + " عمل؟")) return;
+    makeBackup("before-clear-eps").then(function () {
+      return ids.reduce(function (p, id) {
+        return p.then(function () {
+          var t = JSON.parse(JSON.stringify(S.titles[id] || {}));
+          t.episodes = {};
+          return safeWrite("titles/" + id, "PUT", t).then(function () { S.titles[id] = t; markEdit(id); });
+        });
+      }, Promise.resolve());
+    }).then(function () {
+      addLog("edit", "", "", "حذف حلقات " + ids.length + " عمل");
+      clearSel(); renderAll(); toast("اتمسحت الحلقات");
+    }).catch(function (e) { toast(writeErr(e), true); });
+  }
+
+  /* ---------- شيتات جماعية ---------- */
+  function bulkTypeSheet() {
+    var html = TYPES.map(function (t) {
+      return '<button class="ad-mini" data-a="t" data-v="' + esc(t) + '" type="button" style="width:100%;margin-bottom:7px">' + esc(t) + "</button>";
+    }).join("");
+    openSheet("تغيير النوع للمحدد", html, function (a, btn) {
+      if (a !== "t") return;
+      closeSheet();
+      bulkSetField("type", btn.getAttribute("data-v"), "نوع جماعي");
+    });
+  }
+
+  function bulkStatusSheet() {
+    var html = STATUSES.map(function (t) {
+      return '<button class="ad-mini" data-a="t" data-v="' + esc(t) + '" type="button" style="width:100%;margin-bottom:7px">' + esc(t) + "</button>";
+    }).join("");
+    openSheet("تغيير الحالة للمحدد", html, function (a, btn) {
+      if (a !== "t") return;
+      closeSheet();
+      bulkSetField("status", btn.getAttribute("data-v"), "حالة جماعية");
+    });
+  }
+
+  function bulkTagSheet() {
+    var html = '<input id="bulkTagIn" class="field" type="text" placeholder="اسم الوسم">' +
+      '<div class="ad-line"><button class="btn-primary" data-a="ok" type="button">ضيف للمحدد</button></div>';
+    openSheet("إضافة وسم", html, function (a) {
+      if (a !== "ok") return;
+      var v = $("#bulkTagIn").value.trim();
+      if (!v) { toast("اكتب الوسم", true); return; }
+      var ids = selIds();
+      closeSheet();
+      var ops = ids.map(function (id) {
+        var t = JSON.parse(JSON.stringify(S.titles[id] || {}));
+        var tags = tagsFromText(tagsText(t.tags));
+        if (Object.keys(tags).length >= 8) return Promise.resolve();
+        tags["t" + (Object.keys(tags).length + 1)] = v;
+        t.tags = tags;
+        return safeWrite("titles/" + id, "PUT", t).then(function () { S.titles[id] = t; markEdit(id); });
+      });
+      Promise.all(ops).then(function () {
+        addLog("edit", "", "", "وسم جماعي: " + v);
+        clearSel(); renderAll(); toast("اتضاف الوسم");
+      }).catch(function (e) { toast(writeErr(e), true); });
+    });
+  }
+
+  /* ---------- لصق دفعة ---------- */
+  function batchSheet() {
+    var html = '<div class="ad-hint">كل سطر: اسم الحلقة — الرابط. أو رابط لوحده وهيتسمى بالترتيب.</div>' +
+      '<textarea id="batchIn" class="field" rows="7" dir="ltr" placeholder="الحلقة 1 — https://example.com/1&#10;الحلقة 2 — https://example.com/2"></textarea>' +
+      '<div class="ad-hint" id="batchPrev"></div>' +
+      '<div class="ad-line"><button class="btn-primary" data-a="add" type="button">ضيفهم في الآخر</button>' +
+      '<button class="ad-mini danger" data-a="rep" type="button">استبدل الحلقات</button></div>' +
+      '<div class="ad-hint">أو الصق JSON لحلقات: [{"title":"الحلقة 1","url":"..."}]</div>';
+    openSheet("لصق دفعة حلقات", html, function (a) {
+      if (a !== "add" && a !== "rep") return;
+      var txt = $("#batchIn").value;
+      var list = [];
+      try {
+        var j = JSON.parse(txt);
+        if (Array.isArray(j)) list = j.map(function (x) { return { title: x.title || x.name || "", url: x.url || x.link || "" }; });
+      } catch (e) { list = []; }
+      if (!list.length) list = parseBatch(txt);
+      if (!list.length) { toast("مفيش حلقات في النص", true); return; }
+      if (a === "rep") S.eps = [];
+      list.forEach(function (x) { addEpisode(x); });
+      S.dirty = true;
+      renderEps();
+      closeSheet();
+      toast("اتضاف " + list.length + " حلقة — اضغط حفظ");
+    });
+    var ta = $("#batchIn");
+    if (ta) ta.addEventListener("input", function () {
+      var n = parseBatch(ta.value).length;
+      $("#batchPrev").textContent = n ? n + " حلقة هتتضاف" : "";
+    });
+  }
+
+  function copyEpsSheet() {
+    var others = Object.keys(S.titles).filter(function (id) { return !S.editing || id !== S.editing.id; });
+    var html = others.length
+      ? '<div class="sheet-list">' + others.map(function (id) {
+          return '<div class="pick-row" data-a="pick" data-id="' + esc(id) + '">' +
+            '<span class="nm">' + esc(S.titles[id].title || id) + "</span>" +
+            '<span class="pill">' + epWord(epList(S.titles[id]).length) + "</span></div>";
+        }).join("") + "</div>"
+      : '<div class="ad-empty">مفيش عمل تاني تنسخ منه.</div>';
+    openSheet("نسخ حلقات من عمل", html, function (a, btn) {
+      if (a !== "pick") return;
+      var id = btn.getAttribute("data-id");
+      var src = epList(S.titles[id]);
+      if (!src.length) { toast("العمل ده من غير حلقات", true); return; }
+      if (!confirm("هتضيف " + src.length + " حلقة من \"" + S.titles[id].title + "\" في الآخر. تمام؟")) return;
+      src.forEach(function (e) { addEpisode({ title: e.title, url: e.url }); });
+      S.dirty = true;
+      renderEps(); closeSheet();
+      toast("اتضافت " + src.length + " حلقة");
+    });
+  }
+
+  function moveEpSheet(i) {
+    var ep = S.eps[i];
+    if (!ep) return;
+    var others = Object.keys(S.titles).filter(function (id) { return !S.editing || id !== S.editing.id; });
+    var html = '<div class="ad-hint">نقل "' + esc(clip(ep.title || "حلقة", 24)) + '" لعمل تاني:</div>' +
+      (others.length ? others.map(function (id) {
+        return '<div class="pick-row" data-a="mv" data-id="' + esc(id) + '"><span class="nm">' + esc(S.titles[id].title || id) + "</span></div>";
+      }).join("") : '<div class="ad-empty">مفيش عمل تاني.</div>');
+    openSheet("نقل حلقة", html, function (a, btn) {
+      if (a !== "mv") return;
+      var id = btn.getAttribute("data-id");
+      var target = S.titles[id];
+      if (!target) return;
+      var obj = JSON.parse(JSON.stringify(target));
+      var eps = epList(obj);
+      eps.push({ title: ep.title, url: ep.url });
+      var map = {};
+      eps.forEach(function (e, k) { map["m" + Date.now().toString(36) + k] = { title: e.title, url: e.url, ts: k + 1 }; });
+      obj.episodes = map;
+      safeWrite("titles/" + id, "PUT", obj).then(function () {
+        S.titles[id] = obj;
+        markEdit(id);
+        addLog("edit", id, obj.title, "حلقة منقولة: " + (ep.title || ""));
+        S.eps.splice(i, 1);
+        S.dirty = true;
+        renderEps(); closeSheet(); toast("اتنقلت لـ " + (obj.title || ""));
+      }).catch(function (e) { toast(writeErr(e), true); });
+    });
+  }
+
+  /* ---------- مساعدة GitHub ---------- */
+  function githubHelpSheet() {
+    var html =
+      '<div class="ad-hint" style="line-height:2">أسهل طريقة ترفع صورة غلاف من الموبايل من غير Termux:</div>' +
+      '<ol style="font-size:12px;line-height:2;padding-right:18px;margin:0">' +
+        "<li>افتح github.com وسجّل دخول بحساب الموقع.</li>" +
+        "<li>ادخل الريبو ← فولدر covers.</li>" +
+        "<li>اضغط Add file ← Upload files.</li>" +
+        "<li>اختار الصورة من المعرض، وبعد ما ترفع اكتب اسم الملف إنجليزي بحروف صغيرة، مثال: one-piece.jpg</li>" +
+        "<li>اضغط Commit changes.</li>" +
+        "<li>استنى دقيقة، وبعدين حط في خانة الغلاف: covers/one-piece.jpg</li>" +
+      "</ol>" +
+      '<div class="ad-hint">أو ارفعها على Cloudinary من زرار «رفع صورة» وهتلاقي الرابط جاهز.</div>';
+    openSheet("رفع صورة على GitHub", html, null);
+  }
+
+  /* ---------- الإعدادات ---------- */
+  function settingsSheet() {
+    var last = LS.get("ad_lastlogin", 0);
+    var q = LS.get("ad_queue", []).length;
+    var sizeKb = Math.round(JSON.stringify({ titles: S.titles, drafts: S.drafts }).length / 1024);
+    var html =
+      '<div class="ad-hint">الحساب: <b dir="ltr">' + esc(ADMIN_EMAIL) + "</b></div>" +
+      '<div class="ad-hint">آخر دخول: ' + (last ? fmtDate(last) : "—") + "</div>" +
+      '<div class="ad-hint">آخر تحديث للبيانات: ' + (S.lastLoad ? fmtDate(S.lastLoad) : "—") + "</div>" +
+      '<div class="ad-hint">حجم البيانات: ' + sizeKb + " كيلوبايت</div>" +
+      '<div class="ad-line" style="margin-top:10px">' +
+        '<button class="ad-mini' + (S.low ? " on" : "") + '" data-a="low" type="button">📶 وضع النت الضعيف</button>' +
+        '<button class="ad-mini" data-a="flush" type="button">⬆ ارفع الطابور (' + q + ")</button>" +
+      "</div>" +
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="backups" type="button">🗂 نسخ وتصدير</button>' +
+        '<button class="ad-mini" data-a="import" type="button">📥 استيراد</button>' +
+        '<button class="ad-mini" data-a="help" type="button">❓ رفع صور</button>' +
+      "</div>" +
+      '<div class="ad-line">' +
+        '<button class="ad-mini" data-a="cache" type="button">🧽 امسح الكاش</button>' +
+        '<button class="ad-mini danger" data-a="wipe" type="button">🧨 امسح كل الأعمال</button>' +
+      "</div>" +
+      '<div class="ad-hint" style="margin-top:10px">الخروج التلقائي بعد ساعة من غير حركة.</div>' +
+      '<div class="ad-line"><button class="ad-mini" data-a="logout" type="button">خروج</button></div>';
+
+    openSheet("إعدادات", html, function (a) {
+      if (a === "low") {
+        S.low = !S.low;
+        LS.set("ad_low", S.low);
+        document.body.classList.toggle("low", S.low);
+        updateCoverPrev(); renderAll(); closeSheet();
+        toast(S.low ? "وضع النت الضعيف شغال" : "الصور رجعت");
+      }
+      if (a === "flush") qFlush().then(function (n) { closeSheet(); if (!n) toast("الطابور فاضي"); });
+      if (a === "backups") { closeSheet(); backupsSheet(); }
+      if (a === "import") { closeSheet(); importSheet(); }
+      if (a === "help") { closeSheet(); githubHelpSheet(); }
+      if (a === "cache") { LS.del("ad_cache"); toast("اتمسح الكاش"); }
+      if (a === "wipe") { closeSheet(); askReauth(function () { wipeAll(); }); }
+      if (a === "logout") { closeSheet(); doLogout(); }
+    });
+  }
+
+  /* ---------- إعادة كلمة السر قبل الحذف الكبير ---------- */
+  function askReauth(cb) {
+    var html = '<div class="ad-hint">اكتب كلمة السر تاني عشان نأكد إنك انت.</div>' +
+      '<input id="rePass" class="field" type="password" placeholder="كلمة السر">' +
+      '<div class="ad-line"><button class="btn-primary" data-a="ok" type="button">تأكيد</button></div>';
+    openSheet("تأكيد", html, function (a) {
+      if (a !== "ok") return;
+      var p = $("#rePass").value;
+      if (!p) { toast("اكتب كلمة السر", true); return; }
+      auth.signInWithEmailAndPassword(ADMIN_EMAIL, p).then(function () {
+        closeSheet();
+        cb();
+      }).catch(function () {
+        toast("كلمة السر غلط", true);
+      });
+    });
+  }
+
+  /* ================= الدخول ================= */
   function showGate(msg) {
     $("#adLoading").classList.add("hidden");
     $("#adGate").classList.remove("hidden");
@@ -312,35 +2271,37 @@ var FB_CONFIG = {
     $("#adGate").classList.add("hidden");
     $("#adPanel").classList.remove("hidden");
     $("#adWho").textContent = "مسجل دخول: " + (user.email || ADMIN_EMAIL);
-    loadTitles();
+    LS.set("ad_lastlogin", Date.now());
+    loadAll(true);
+    qFlush();
   }
 
-  function epWord(n) {
-    n = Number(n) || 0;
-    if (!n) return "مفيش حلقات";
-    if (n === 1) return "حلقة واحدة";
-    if (n === 2) return "حلقتين";
-    if (n <= 10) return n + " حلقات";
-    return n + " حلقة";
+  function loginErr(ex) {
+    var c = (ex && ex.code) || "";
+    if (c === "auth/invalid-email") return "اسم المستخدم مش صح.";
+    if (c === "auth/user-not-found" || c === "auth/wrong-password" ||
+      c === "auth/invalid-credential" || c === "auth/invalid-login-credentials") return "اسم المستخدم أو كلمة السر غلط.";
+    if (c === "auth/too-many-requests") return "محاولات كتير — استنى شوية وجرّب تاني.";
+    if (c === "auth/network-request-failed") return "النت مش شغال — جرّب تاني.";
+    if (c === "auth/operation-not-allowed") return "فعّل Email/Password من Firebase Console ← Authentication ← Sign-in method.";
+    if (c === "auth/user-disabled") return "الحساب ده متوقف.";
+    if (c === "auth/configuration-not-found" || c === "auth/invalid-api-key") return "إعدادات المشروع غلط — راجع FB_CONFIG.";
+    return "حصل خطأ: " + (c || (ex && ex.message) || "جرّب تاني");
   }
 
-  /* ---------- الدخول ---------- */
   function submitLogin(e) {
     if (e) e.preventDefault();
     var err = $("#adErr");
     err.textContent = "";
     var user = $("#adUser").value.trim().toLowerCase();
     var pass = $("#adPass").value;
-
     if (!user) { err.textContent = "اكتب اسم المستخدم."; return; }
     if (!pass) { err.textContent = "اكتب كلمة السر."; return; }
-
     var email = user + "@" + ADMIN_EMAIL_DOMAIN;
     if (email !== ADMIN_EMAIL) { err.textContent = "اسم المستخدم أو كلمة السر غلط."; return; }
 
     var btn = $("#adLoginBtn");
-    btn.disabled = true;
-    btn.textContent = "لحظة…";
+    btn.disabled = true; btn.textContent = "لحظة…";
 
     auth.signInWithEmailAndPassword(email, pass).then(function (cred) {
       var signed = String((cred.user && cred.user.email) || "").toLowerCase();
@@ -354,304 +2315,313 @@ var FB_CONFIG = {
       }
       err.textContent = loginErr(ex);
     }).then(function () {
-      btn.disabled = false;
-      btn.textContent = "دخول";
+      btn.disabled = false; btn.textContent = "دخول";
     });
   }
 
-  /* ---------- تحميل الأعمال ---------- */
-  var titles = {};
-
-  function loadTitles() {
-    dbGet("titles").then(function (data) {
-      titles = data || {};
-      renderList();
-    });
+  function doLogout() {
+    if (auth) auth.signOut();
+    showGate("");
+    $("#adPass").value = "";
+    closeSheet();
   }
 
-  function epCountOf(t) {
-    var raw = t && t.episodes;
-    if (!raw) return 0;
-    return Object.keys(raw).filter(function (k) { return raw[k] && (raw[k].title || raw[k].url); }).length;
-  }
-
-  function renderList() {
-    var box = $("#adRows");
-    var q = ($("#adSearch").value || "").trim();
-    var ids = Object.keys(titles).sort(function (a, b) {
-      return (Number(titles[b] && titles[b].ts) || 0) - (Number(titles[a] && titles[a].ts) || 0);
-    });
-    if (q) {
-      ids = ids.filter(function (id) {
-        return String((titles[id] || {}).title || "").indexOf(q) > -1;
-      });
-    }
-
-    if (!ids.length) {
-      box.innerHTML = '<div class="ad-empty">' +
-        (q ? "مفيش عمل بالاسم دا." : "المكتبة فاضية — اضغط «＋ عمل جديد» وابدأ.") +
-        "</div>";
-      return;
-    }
-
-    box.innerHTML = ids.map(function (id) {
-      var t = titles[id] || {};
-      var cover = String(t.cover || "").trim();
-      var thumb = cover
-        ? '<img class="ad-thumb" src="' + esc(cover) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
-        : '<div class="ad-thumb">📚</div>';
-      var n = epCountOf(t);
-      return '<div class="ad-row" data-id="' + esc(id) + '">' + thumb +
-        '<div class="ad-row-main">' +
-          '<div class="ad-row-name">' + esc(t.title || "بدون اسم") + "</div>" +
-          '<div class="ad-row-meta">' +
-            '<span class="pill">' + esc(t.type || "—") + "</span>" +
-            '<span class="pill">' + esc(t.status || "—") + "</span>" +
-            "<span>" + epWord(n) + "</span>" +
-          "</div>" +
-        "</div>" +
-        '<div class="ad-row-actions">' +
-          '<button class="ad-mini" data-act="edit" type="button">تعديل</button>' +
-          '<button class="ad-mini danger" data-act="del" type="button">حذف</button>' +
-        "</div>" +
-      "</div>";
-    }).join("");
-  }
-
-  /* ---------- المحرر ---------- */
-  var editingId = null;
-  var editingTs = 0;
-  var eps = [];
-
-  function tagsToText(tags) {
-    if (!tags) return "";
-    if (Array.isArray(tags)) return tags.filter(Boolean).join("، ");
-    if (typeof tags === "string") return tags;
-    return Object.keys(tags).map(function (k) { return tags[k]; }).filter(Boolean).join("، ");
-  }
-
-  function tagsFromText(txt) {
-    var out = {};
-    String(txt || "").split(/[,،]/).forEach(function (p) {
-      p = p.trim();
-      if (p) out["t" + (Object.keys(out).length + 1)] = p;
-    });
-    return out;
-  }
-
-  function epsFromData(raw) {
-    if (!raw) return [];
-    var list = Array.isArray(raw)
-      ? raw.map(function (ep, i) { var o = { key: null }; for (var k in ep) o[k] = ep[k]; o.key = null; return o; })
-      : Object.keys(raw).map(function (key) {
-          var ep = raw[key] || {};
-          return { key: key, title: ep.title || "", url: ep.url || "", ts: Number(ep.ts) || 0 };
-        });
-    list = list.filter(function (ep) { return ep && (ep.title || ep.url); });
-    list.sort(function (a, b) { return (Number(a.ts) || 0) - (Number(b.ts) || 0); });
-    return list;
-  }
-
-  function openEditor(id) {
-    editingId = id || null;
-    var t = id ? (titles[id] || {}) : {};
-    editingTs = Number(t.ts) || 0;
-
-    $("#edHead").textContent = id ? "تعديل عمل" : "عمل جديد";
-    $("#edTitle").value = t.title || "";
-    setSelect("#edType", t.type || "الأنمي");
-    setSelect("#edStatus", t.status || "مستمرة");
-    $("#edDesc").value = t.desc || "";
-    $("#edCover").value = t.cover || "";
-    $("#edTags").value = tagsToText(t.tags);
-    eps = epsFromData(t.episodes);
-
-    updateCoverPrev();
-    renderEps();
-    showView("editor");
-  }
-
-  function setSelect(sel, value) {
-    var el = $(sel);
-    var found = Array.prototype.some.call(el.options, function (o) { return o.value === value; });
-    if (!found && value) {
-      var o = document.createElement("option");
-      o.value = value;
-      o.textContent = value;
-      el.appendChild(o);
-    }
-    el.value = value;
-  }
-
-  function updateCoverPrev() {
-    var img = $("#edCoverPrev");
-    var v = $("#edCover").value.trim();
-    if (!v) { img.style.visibility = "hidden"; img.removeAttribute("src"); return; }
-    img.style.visibility = "visible";
-    img.src = v;
-  }
-
-  function renderEps() {
-    var box = $("#edEps");
-    $("#edEpCount").textContent = epWord(eps.length);
-
-    if (!eps.length) {
-      box.innerHTML = '<div class="ad-empty" style="padding:18px 6px">مفيش حلقات لسه.</div>';
-      return;
-    }
-
-    box.innerHTML = eps.map(function (ep, i) {
-      return '<div class="ad-ep" data-i="' + i + '">' +
-        '<div class="ad-ep-top">' +
-          '<span class="ad-ep-num">' + (i + 1) + "</span>" +
-          '<input class="field ad-ep-title" type="text" placeholder="اسم الحلقة" value="' + esc(ep.title || "") + '">' +
-          '<span class="ad-ep-btns">' +
-            '<button data-act="up" type="button">▲</button>' +
-            '<button data-act="down" type="button">▼</button>' +
-            '<button data-act="del" type="button">✖</button>' +
-          "</span>" +
-        "</div>" +
-        '<input class="field ad-ep-url" type="text" placeholder="رابط الحلقة" dir="ltr" value="' + esc(ep.url || "") + '">' +
-      "</div>";
-    }).join("");
-  }
-
-  function showView(which) {
-    var isEditor = which === "editor";
-    $("#adEditor").classList.toggle("hidden", !isEditor);
-    $("#adList").classList.toggle("hidden", isEditor);
-    window.scrollTo(0, 0);
-  }
-
-  function saveTitle() {
-    var name = $("#edTitle").value.trim();
-    if (!name) { toast("اكتب اسم العمل الأول", true); $("#edTitle").focus(); return; }
-
-    var base = (editingId && titles[editingId]) ? JSON.parse(JSON.stringify(titles[editingId])) : {};
-    var obj = base;
-    obj.title = name;
-    obj.type = $("#edType").value;
-    obj.status = $("#edStatus").value;
-    obj.desc = $("#edDesc").value.trim();
-    obj.cover = $("#edCover").value.trim();
-    obj.ts = editingTs || Date.now();
-
-    var tags = tagsFromText($("#edTags").value);
-    if (Object.keys(tags).length) obj.tags = tags; else delete obj.tags;
-
-    var epObj = {}, n = 0;
-    eps.forEach(function (ep) {
-      var tt = String(ep.title || "").trim();
-      var uu = String(ep.url || "").trim();
-      if (!tt && !uu) return;
-      n++;
-      var key = ep.key || ("ep" + Date.now().toString(36) + n);
-      epObj[key] = { title: tt || ("الحلقة " + n), url: uu, ts: n };
-    });
-    obj.episodes = epObj;
-
-    var id = editingId || ("w" + Date.now().toString(36));
-    var btn = $("#edSave");
-    btn.disabled = true;
-    btn.textContent = "بيحفظ…";
-
-    dbWrite("titles/" + id, "PUT", obj).then(function () {
-      titles[id] = obj;
-      toast("✅ اتحفظ");
-      showView("list");
-      renderList();
-    }).catch(function (e) {
-      toast(writeErr(e), true);
-    }).then(function () {
-      btn.disabled = false;
-      btn.textContent = "💾 حفظ";
-    });
-  }
-
-  function deleteTitle(id) {
-    var t = titles[id] || {};
-    if (!window.confirm('تحذف "' + (t.title || "العمل") + '" نهائي؟ الحلقات هتتمسح معاه.')) return;
-    dbWrite("titles/" + id, "DELETE").then(function () {
-      delete titles[id];
-      renderList();
-      toast("🗑️ اتحذف");
-    }).catch(function (e) {
-      toast(writeErr(e), true);
-    });
-  }
-
-  /* ---------- الأحداث ---------- */
-  function bind() {
+  /* ================= الأحداث ================= */
+  function bindEvents() {
     $("#adLoginForm").addEventListener("submit", submitLogin);
-
-    $("#adLogout").addEventListener("click", function () {
-      auth.signOut();
-      showGate("");
-      $("#adPass").value = "";
+    $("#adEye").addEventListener("click", function () {
+      var p = $("#adPass");
+      p.type = p.type === "password" ? "text" : "password";
     });
+    $("#adLogout").addEventListener("click", doLogout);
+    $("#adForceGate").addEventListener("click", function () { showGate(""); });
 
+    $("#adRefresh").addEventListener("click", function () { loadAll(false); });
+    $("#adLogBtn").addEventListener("click", logSheet);
+    $("#adBackupsBtn").addEventListener("click", backupsSheet);
+    $("#adChecksBtn").addEventListener("click", checksSheet);
+    $("#adStatsBtn").addEventListener("click", statsSheet);
+    $("#adMoreBtn").addEventListener("click", settingsSheet);
     $("#adAdd").addEventListener("click", function () { openEditor(null); });
-    $("#edBack").addEventListener("click", function () { showView("list"); });
-    $("#edSave").addEventListener("click", saveTitle);
-    $("#edCover").addEventListener("input", updateCoverPrev);
-    $("#adSearch").addEventListener("input", renderList);
+
+    var st = null;
+    $("#adSearch").addEventListener("input", function () {
+      S.q = this.value;
+      clearTimeout(st);
+      st = setTimeout(renderList, 180);
+    });
+    $("#adSort").addEventListener("change", function () { S.sort = this.value; renderList(); });
+    $("#adSelectMode").addEventListener("click", function () {
+      S.selectMode = !S.selectMode;
+      this.classList.toggle("on", S.selectMode);
+      if (!S.selectMode) S.sel = {};
+      renderList();
+    });
+    $("#adChips").addEventListener("click", function (e) {
+      var c = e.target.closest(".chip");
+      if (!c) return;
+      S.mode = c.getAttribute("data-mode");
+      S.q = "";
+      $("#adSearch").value = "";
+      renderChips();
+      renderList();
+    });
 
     $("#adRows").addEventListener("click", function (e) {
-      var btn = e.target.closest("button[data-act]");
-      if (!btn) return;
-      var row = btn.closest(".ad-row");
-      if (!row) return;
-      var id = row.getAttribute("data-id");
-      if (btn.getAttribute("data-act") === "edit") openEditor(id);
-      if (btn.getAttribute("data-act") === "del") deleteTitle(id);
+      var more = e.target.closest("[data-more]");
+      if (more) { rowSheet(more.getAttribute("data-more")); return; }
+      var open = e.target.closest("[data-open]");
+      if (open) { openEditor(open.getAttribute("data-open")); return; }
+    });
+    $("#adRows").addEventListener("change", function (e) {
+      var c = e.target.closest("[data-check]");
+      if (!c) return;
+      var id = c.getAttribute("data-check");
+      if (c.checked) S.sel[id] = true; else delete S.sel[id];
+      var row = c.closest(".ad-row");
+      if (row) row.classList.toggle("sel", !!S.sel[id]);
+      renderBulk();
     });
 
+    $("#bulkClear").addEventListener("click", clearSel);
+    $("#bulkType").addEventListener("click", bulkTypeSheet);
+    $("#bulkStatus").addEventListener("click", bulkStatusSheet);
+    $("#bulkTag").addEventListener("click", bulkTagSheet);
+    $("#bulkEps").addEventListener("click", bulkClearEps);
+    $("#bulkPub").addEventListener("click", bulkPublish);
+    $("#bulkDel").addEventListener("click", function () { askReauth(bulkDelete); });
+
+    /* المحرر */
+    $("#edBack").addEventListener("click", function () {
+      if (S.dirty && !confirm("فيه تغييرات مش محفوظة — تخرج؟")) return;
+      S.dirty = false;
+      S.editing = null;
+      showView("list");
+      renderAll();
+    });
+    $("#edSave").addEventListener("click", function () { saveTitle("save"); });
+    $("#edSaveNext").addEventListener("click", function () { saveTitle("continue"); });
+    $("#edDraft").addEventListener("click", function () { saveTitle("draft"); });
+
+    ["#edTitle", "#edDesc", "#edCover", "#edAlt", "#edTags"].forEach(function (sel) {
+      $(sel).addEventListener("input", function () {
+        S.dirty = true;
+        if (sel === "#edCover") updateCoverPrev();
+        if (sel === "#edDesc" || sel === "#edTags" || sel === "#edCover") refreshEditorWarnings();
+      });
+    });
+
+    $("#edCoverCheck").addEventListener("click", function () {
+      var u = $("#edCover").value.trim();
+      $("#edCoverInfo").textContent = "بيفحص…";
+      checkCover(u, function (r) {
+        $("#edCoverInfo").textContent = r.msg;
+        toast(r.ok ? "الغلاف تمام" : r.msg, !r.ok);
+      });
+    });
+    $("#edCoverLib").addEventListener("click", coversSheet);
+    $("#edCoverPick").addEventListener("click", function () {
+      if (!cloudOk()) { toast(cloudMsg(), true); return; }
+      $("#edCoverFile").value = "";
+      $("#edCoverFile").click();
+    });
+    $("#edCoverFile").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      if (!/^image\//.test(f.type)) { toast("اختار صورة (JPG/PNG/WebP)", true); return; }
+      startCoverUpload(f);
+    });
+    $("#edCoverCancel").addEventListener("click", function () {
+      if (S.coverXhr) { S.coverXhr.abort(); S.coverXhr = null; }
+    });
+    $("#edCoverSvg").addEventListener("click", function () {
+      var name = $("#edTitle").value.trim() || "anime";
+      downloadFile(name.replace(/[^\w\u0600-\u06FF-]+/g, "-").slice(0, 40) + ".svg", svgCover(name), "image/svg+xml");
+      toast("الغلاف بينزل — ارفعه في covers/");
+    });
+    $("#edCoverName").addEventListener("click", function () {
+      var u = $("#edCover").value.trim().split("?")[0].split("/").pop();
+      copyText(u || "", "اتنسخ اسم الملف");
+    });
+    $("#edCoverHelp").addEventListener("click", githubHelpSheet);
+
+    $("#edCoverShrink").addEventListener("click", function () {
+      $("#edShrinkFile").value = "";
+      $("#edShrinkFile").click();
+    });
+    $("#edShrinkFile").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      shrinkImage(f);
+    });
+
+    var cvEl = $("#edCover");
+    cvEl.addEventListener("dragover", function (e) { e.preventDefault(); });
+    cvEl.addEventListener("drop", function (e) {
+      e.preventDefault();
+      var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!f || !/^image\//.test(f.type)) return;
+      if (f.size > 100 * 1024) { toast("الصورة كبيرة للسحب — استخدم «رفع صورة»", true); return; }
+      var r = new FileReader();
+      r.onload = function () {
+        $("#edCover").value = r.result;
+        updateCoverPrev();
+        S.dirty = true;
+        toast("اتحطت الصورة كـ data-URI");
+      };
+      r.readAsDataURL(f);
+    });
+
+    /* الحلقات */
     $("#edAddEp").addEventListener("click", function () {
-      eps.push({ key: null, title: "", url: "" });
+      addEpisode();
       renderEps();
-      var rows = $("#edEps").querySelectorAll(".ad-ep-title");
+      var rows = $$("#edEps .ad-ep-title");
       if (rows.length) rows[rows.length - 1].focus();
+    });
+    $("#edEpBatch").addEventListener("click", batchSheet);
+    $("#edEpCopyFrom").addEventListener("click", copyEpsSheet);
+    $("#edEpNumber").addEventListener("click", function () {
+      S.eps.forEach(function (ep, i) { ep.title = "الحلقة " + (i + 1); });
+      S.dirty = true;
+      renderEps();
+      toast("اترقمت");
+    });
+    $("#edEpReverse").addEventListener("click", function () {
+      S.eps.reverse();
+      S.dirty = true;
+      renderEps();
+      toast("اتعكست");
+    });
+    $("#edEpClear").addEventListener("click", function () {
+      if (!S.eps.length) return;
+      if (!confirm("هتحذف كل حلقات العمل من المحرر؟ (مش هيتحفظ غير لما تضغط حفظ)")) return;
+      S.eps = [];
+      S.dirty = true;
+      renderEps();
+    });
+    $("#edEpExport").addEventListener("click", function () {
+      var rows = [["episode", "url"]];
+      S.eps.forEach(function (e) { rows.push([e.title || "", e.url || ""]); });
+      downloadFile("episodes-" + fmtDay() + ".csv", toCsv(rows), "text/csv;charset=utf-8");
     });
 
     $("#edEps").addEventListener("input", function (e) {
-      var field = e.target;
-      var row = field.closest(".ad-ep");
+      var f = e.target.getAttribute("data-f");
+      if (!f) return;
+      var row = e.target.closest(".ad-ep");
       if (!row) return;
-      var i = Number(row.getAttribute("data-i"));
-      if (!eps[i]) return;
-      if (field.classList.contains("ad-ep-title")) eps[i].title = field.value;
-      if (field.classList.contains("ad-ep-url")) eps[i].url = field.value;
+      var i = num(row.getAttribute("data-i"));
+      if (!S.eps[i]) return;
+      S.eps[i][f] = e.target.value;
+      S.dirty = true;
+      clearTimeout(S.epTimer);
+      S.epTimer = setTimeout(function () { updateEpWarn(i); }, 350);
     });
 
     $("#edEps").addEventListener("click", function (e) {
       var btn = e.target.closest("button[data-act]");
       if (!btn) return;
       var row = btn.closest(".ad-ep");
-      var i = Number(row.getAttribute("data-i"));
+      if (!row) return;
+      var i = num(row.getAttribute("data-i"));
       var act = btn.getAttribute("data-act");
-      if (act === "del") eps.splice(i, 1);
-      if (act === "up" && i > 0) { var a = eps[i - 1]; eps[i - 1] = eps[i]; eps[i] = a; }
-      if (act === "down" && i < eps.length - 1) { var b = eps[i + 1]; eps[i + 1] = eps[i]; eps[i] = b; }
-      renderEps();
+      var ep = S.eps[i] || {};
+
+      if (act === "up" && i > 0) { var a = S.eps[i - 1]; S.eps[i - 1] = S.eps[i]; S.eps[i] = a; S.dirty = true; renderEps(); }
+      if (act === "down" && i < S.eps.length - 1) { var b = S.eps[i + 1]; S.eps[i + 1] = S.eps[i]; S.eps[i] = b; S.dirty = true; renderEps(); }
+      if (act === "del") { S.eps.splice(i, 1); S.dirty = true; renderEps(); }
+      if (act === "copy") copyText(ep.url || "", "اتنسخ الرابط");
+      if (act === "open") {
+        if (!ep.url) { toast("مفيش رابط", true); return; }
+        window.open(ep.url, "_blank");
+      }
+      if (act === "move") moveEpSheet(i);
+      if (act === "up-file") {
+        if (!cloudOk()) { toast(cloudMsg(), true); return; }
+        S.epTarget = i;
+        $("#edEpFile").value = "";
+        $("#edEpFile").click();
+      }
+      if (act === "cancel-up") {
+        if (S.epXhr) { S.epXhr.abort(); S.epXhr = null; }
+      }
     });
+
+    $("#edEpFile").addEventListener("change", function () {
+      var f = this.files && this.files[0];
+      if (!f) return;
+      if (S.epTarget < 0) return;
+      startEpUpload(S.epTarget, f);
+    });
+
+    /* الشيت */
+    $("#sheetX").addEventListener("click", closeSheet);
+    $("#sheetMask").addEventListener("click", closeSheet);
+    $("#sheetBody").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-a]");
+      if (!b || !sheetHandler) return;
+      sheetHandler(b.getAttribute("data-a"), b, e);
+    });
+
+    window.addEventListener("online", function () {
+      toast("النت رجع — بيرفع اللي مستني");
+      qFlush();
+      loadAll(true);
+    });
+    window.addEventListener("offline", function () {
+      toast("النت قطع — التعديلات هتتحفظ على الجهاز", true);
+    });
+
+    window.addEventListener("beforeunload", function (e) {
+      if (S.dirty) { e.preventDefault(); e.returnValue = ""; return ""; }
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && auth && auth.currentUser) {
+        if (Date.now() - S.lastLoad > 5 * 60 * 1000) loadAll(true);
+      }
+    });
+
+    /* سحب لتحت للتحديث */
+    var sy = 0, pulling = false;
+    window.addEventListener("touchstart", function (e) {
+      if (window.scrollY <= 0 && e.touches.length === 1) { sy = e.touches[0].clientY; pulling = true; }
+      else pulling = false;
+    }, { passive: true });
+    window.addEventListener("touchend", function (e) {
+      if (!pulling) return;
+      pulling = false;
+      var dy = (e.changedTouches[0].clientY - sy);
+      if (dy > 90 && auth && auth.currentUser && !$("#adList").classList.contains("hidden")) {
+        toast("بيحدّث…");
+        loadAll(true);
+      }
+    }, { passive: true });
   }
 
-  /* ---------- التشغيل ---------- */
+  /* ================= التشغيل ================= */
   function init() {
-    /* نفس ثيم الموقع */
     try {
       document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
       document.documentElement.setAttribute("data-skin", localStorage.getItem("skin") || "neon");
     } catch (e) {}
+    document.body.classList.toggle("low", !!S.low);
 
-    bind();
+    bindEvents();
+
+    var cache = LS.get("ad_cache", null);
+    if (cache && cache.titles) {
+      S.titles = cache.titles;
+      S.views = cache.views || {};
+      S.drafts = cache.drafts || {};
+      renderAll();
+    }
 
     setTimeout(function () {
       var ld = $("#adLoading");
-      if (ld && !ld.classList.contains("hidden")) {
-        showGate("الصفحة واخدة وقت في التحقق — اتأكد من النت وحدّث الصفحة.");
-      }
-    }, 9000);
+      if (ld && !ld.classList.contains("hidden")) showGate("الصفحة واخدة وقت — اتأكد من النت وحدّث الصفحة.");
+    }, 5000);
 
     if (!fbReady()) {
       showGate("مش عارف أحمّل Firebase — اتأكد من النت وافتح الصفحة تاني.");
@@ -669,15 +2639,26 @@ var FB_CONFIG = {
     try { auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL); } catch (e) {}
 
     auth.onAuthStateChanged(function (user) {
-      if (user && String(user.email || "").toLowerCase() === ADMIN_EMAIL) {
-        showPanel(user);
-      } else if (user) {
-        auth.signOut();
-        showGate("الحساب ده مش حساب الأدمن (" + ADMIN_EMAIL + ").");
-      } else {
-        showGate("");
-      }
+      if (user && String(user.email || "").toLowerCase() === ADMIN_EMAIL) showPanel(user);
+      else if (user) { auth.signOut(); showGate("الحساب ده مش حساب الأدمن (" + ADMIN_EMAIL + ")."); }
+      else showGate("");
     });
+
+    setInterval(autosaveTick, 10000);
+
+    /* خروج تلقائي بعد ساعة خمول */
+    var lastAct = Date.now();
+    ["click", "keydown", "touchstart", "scroll"].forEach(function (ev) {
+      window.addEventListener(ev, function () { lastAct = Date.now(); }, { passive: true });
+    });
+    setInterval(function () {
+      if (!auth || !auth.currentUser) return;
+      if (Date.now() - lastAct > 60 * 60 * 1000) {
+        lastAct = Date.now();
+        doLogout();
+        toast("خرجت تلقائي بعد ساعة من غير حركة", true);
+      }
+    }, 60000);
   }
 
   document.addEventListener("DOMContentLoaded", init);
